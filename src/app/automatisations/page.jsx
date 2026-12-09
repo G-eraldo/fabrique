@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+import AutomationDemo from "@/components/AutomationDemo";
 import {
   ActionLink,
   CTABand,
@@ -9,51 +9,35 @@ import {
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
-import { AlertCircle, BookOpen, Settings2 } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Automatisations n8n et workflows d'entreprise",
-  "Automatisation n8n pour gérer les demandes entrantes, rappels et synchronisations entre outils. Packs par besoin et projets sur mesure, après vérification des intégrations.",
+  "Automatisation n8n pour professionnels",
+  "Automatisations n8n pour ranger vos demandes, envoyer les relances et relier vos outils. Moins de copier-coller, plus de temps pour votre métier.",
   "/automatisations",
 );
 
 const cases = [
   {
-    title: "Gestion des demandes entrantes",
+    title: "Les demandes de devis",
     before:
-      "Une demande arrive par formulaire ou e-mail, puis attend dans une boîte de réception ou doit être recopiée à la main.",
-    steps: [
-      "Recevoir la demande dans un outil autorisé",
-      "Qualifier ou orienter selon des règles convenues",
-      "Notifier la bonne personne et conserver une trace",
-    ],
-    result: "Un suivi plus lisible des demandes, selon les outils disponibles.",
-    control: "Les réponses engageantes restent soumises à validation humaine.",
+      "Une demande arrive par le formulaire ou par e-mail, puis attend dans la boîte de réception ou doit être recopiée à la main.",
+    after:
+      "Elle est enregistrée dans votre tableau de suivi et vous êtes prévenu tout de suite, avec les informations utiles.",
   },
   {
-    title: "Relances et rappels",
+    title: "Les relances",
     before:
-      "Une échéance ou une réponse en attente dépend d'un rappel manuel et peut être oubliée.",
-    steps: [
-      "Définir un déclencheur planifié ou conditionnel",
-      "Préparer le rappel avec les bonnes données",
-      "Envoyer seulement si le canal et l'autorisation sont prévus",
-    ],
-    result: "Des rappels plus réguliers, sans promettre un résultat chiffré.",
-    control: "Le contenu et l'envoi sont cadrés selon vos autorisations.",
+      "Un devis sans réponse ou une échéance dépend de votre mémoire, ou d'un post-it.",
+    after:
+      "Un rappel part à la bonne date, préparé avec les bonnes informations. Vous décidez de ce qui est envoyé automatiquement.",
   },
   {
-    title: "Synchronisation des outils",
+    title: "La ressaisie entre logiciels",
     before:
-      "Les mêmes informations sont saisies dans plusieurs applications professionnelles.",
-    steps: [
-      "Vérifier les API et les droits des comptes",
-      "Définir quelles données doivent circuler",
-      "Tester les erreurs, doublons et limites de volume",
-    ],
-    result: "Moins de ressaisie lorsque les intégrations sont compatibles.",
-    control: "Seules les applications et données autorisées sont connectées.",
+      "Les mêmes informations clients sont tapées dans le site, l'agenda, le tableur et le logiciel de facturation.",
+    after:
+      "Elles circulent d'un outil à l'autre, quand ces outils le permettent.",
   },
 ];
 
@@ -61,59 +45,36 @@ export default function AutomatisationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Automatisations n8n"
-        title="Libérez votre attention des tâches qui se répètent."
+        title="Automatisations : moins de copier-coller, plus de temps pour votre métier"
         actions={
           <>
-            <ActionLink href="/diagnostic-ia">
-              Demander mon diagnostic IA gratuit
+            <ActionLink href={contactHref("automatisation", "n8n-hero")}>
+              Parler de mon projet
             </ActionLink>
-            <ActionLink
-              href={contactHref("automatisation", "n8n-hero")}
-              variant="outline"
-            >
-              Parler de mon automatisation
-            </ActionLink>
+            <Link className="text-link" href="/diagnostic-ia">
+              ou faire le diagnostic gratuit
+            </Link>
           </>
         }
       >
-        Je conçois des workflows n8n pour relier vos outils et organiser vos
-        processus. Je vérifie les accès, les quotas et les limites avant de
-        promettre une intégration.
+        Je relie vos outils entre eux avec n8n pour que les tâches répétitives
+        se fassent toutes seules : demandes entrantes, relances,
+        synchronisation entre logiciels. Avant de promettre quoi que ce soit, je
+        vérifie que vos outils le permettent.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            eyebrow="Trois situations concrètes"
-            title="L'automatisation part d'un geste que vous faites déjà."
-          >
-            Ces parcours sont des démonstrations illustratives. Leur mise en
-            œuvre dépend de vos logiciels, de leurs API et des autorisations
-            disponibles.
-          </SectionIntro>
+          <SectionIntro title="Trois exemples courants" />
           <div className="case-grid">
-            {cases.map((item, i) => (
+            {cases.map((item) => (
               <article className="case-card" key={item.title}>
-                <div>
-                  <span className="badge badge-amber">
-                    Démonstration illustrative {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{item.title}</h3>
-                </div>
+                <h3>{item.title}</h3>
                 <div>
                   <p>
-                    <strong>Avant :</strong> {item.before}
-                  </p>
-                  <ol>
-                    {item.steps.map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
-                  <p>
-                    <strong>Résultat attendu :</strong> {item.result}
+                    <strong>Aujourd&apos;hui :</strong> {item.before}
                   </p>
                   <p>
-                    <strong>Contrôle :</strong> {item.control}
+                    <strong>Après :</strong> {item.after}
                   </p>
                 </div>
               </article>
@@ -123,87 +84,68 @@ export default function AutomatisationsPage() {
       </section>
       <section className="section">
         <div className="container">
-          <SectionIntro
-            eyebrow="Ce qui est livré"
-            title="Un workflow documenté, testé et transmissible."
-          >
-            Packs par besoin métier ou workflow personnalisé : le périmètre est
-            fixé après un cadrage de vos outils.
+          <SectionIntro title="À quoi ça ressemble">
+            Cliquez sur les étapes pour suivre une demande de devis, de son
+            arrivée au brouillon de réponse.
           </SectionIntro>
-          <InfoCards
-            items={[
-              {
-                icon: Settings2,
-                title: "Cadrage et configuration",
-                text: "Déclencheurs, données, permissions et dépendances sont définis avant l'assemblage du workflow.",
-              },
-              {
-                icon: AlertCircle,
-                title: "Tests et erreurs",
-                text: "Je teste les cas prévus, les échecs pertinents et les limitations connues des outils connectés.",
-              },
-              {
-                icon: BookOpen,
-                title: "Documentation et prise en main",
-                text: "Vous recevez des explications pour comprendre le fonctionnement et savoir quand intervenir.",
-              },
-            ]}
-          />
-          <div className="benefit-panel" style={{ marginTop: "1.5rem" }}>
-            <h3 className="h3">Un cadre de maintenance explicite</h3>
-            <p>
-              Si j'héberge la solution, la maintenance fait partie du contrat.
-              Sur votre infrastructure, elle peut être facultative selon le
-              projet. Les nouvelles intégrations et évolutions sont étudiées sur
-              devis.
-            </p>
-          </div>
+          <AutomationDemo />
         </div>
       </section>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            eyebrow="À savoir"
-            title="Les intégrations se vérifient, elles ne se supposent pas."
-          >
-            Une démonstration ne garantit pas la compatibilité avec tous les
-            outils.
-          </SectionIntro>
+          <SectionIntro title="Ce que vous recevez" />
+          <InfoCards
+            items={[
+              {
+                title: "Une automatisation testée",
+                text: "Je teste les cas normaux et les erreurs prévisibles : doublons, champ vide, outil indisponible.",
+              },
+              {
+                title: "Une explication claire",
+                text: "Vous savez ce qui se passe, quand, et quoi faire si quelque chose bloque.",
+              },
+              {
+                title: "Une maintenance définie",
+                text: "Si j'héberge l'automatisation, la maintenance est comprise dans le contrat. Sur vos serveurs, elle est en option.",
+              },
+            ]}
+          />
+        </div>
+      </section>
+      <section className="section-tight">
+        <div className="container">
+          <SectionIntro title="Questions fréquentes" />
           <FAQ
             items={[
               [
-                "Peut-on connecter n'importe quelle application ?",
-                "Non. Je vérifie la présence d'une API ou d'un autre accès autorisé, les droits, les quotas et les conditions de l'éditeur avant de confirmer la faisabilité.",
+                "Peut-on connecter n'importe quel logiciel ?",
+                "Non. Il faut que le logiciel le permette (on parle d'API). Je vérifie vos outils avant de vous confirmer que c'est faisable.",
               ],
               [
-                "Que se passe-t-il si un workflow échoue ?",
-                "Le traitement des erreurs pertinent est prévu dans le périmètre : suivi, notification ou reprise selon le niveau de criticité et les possibilités des outils.",
+                "Que se passe-t-il si une automatisation échoue ?",
+                "Je prévois une alerte ou une reprise selon l'importance de la tâche, pour qu'une erreur ne passe pas inaperçue.",
               ],
               [
-                "L'automatisation envoie-t-elle des messages sans contrôle ?",
-                "Les règles d'envoi et les autorisations sont définies avec vous. Une étape de validation humaine est prévue lorsque l'action est sensible ou engageante.",
-              ],
-              [
-                "Comment commencer ?",
-                "Le diagnostic IA gratuit permet d'identifier une tâche répétitive et de voir si l'automatisation est adaptée. Vous pouvez aussi décrire directement votre projet.",
+                "Des messages partent-ils sans que je les voie ?",
+                "Seulement si vous le décidez. Pour un envoi important, je prévois une validation de votre part.",
               ],
             ]}
           />
-          <p style={{ marginTop: "1.5rem" }}>
+          <p className="offer-note">
             <Link
-              className="inline-link"
+              className="text-link"
               href="/guides/que-peut-automatiser-n8n"
             >
-              Lire le guide : que peut automatiser n8n ? →
+              Lire le guide : que peut automatiser n8n ?
             </Link>
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section-tight">
         <div className="container">
           <CTABand
-            title="Voyons quelles tâches méritent vraiment d'être automatisées."
-            description="Un échange gratuit de 20 à 30 minutes aide à identifier les pistes pertinentes, sans engager un projet avant d'en avoir vérifié la faisabilité."
+            title="Quelle tâche vous prend le plus de temps ?"
+            description="Décrivez-la en quelques lignes. Je vous dis si elle peut être automatisée, et comment."
             service="automatisation"
             source="n8n-bas"
           />

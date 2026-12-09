@@ -295,7 +295,7 @@ export default function FormContent({
       <div className="form-success" role="status">
         <CheckCircle2 size={36} aria-hidden="true" />
         <h2 className="h3" style={{ margin: "1rem 0 .5rem" }}>
-          Votre demande est enregistrée.
+          Votre demande est enregistrée
         </h2>
         <p>{state.message}</p>
         <Link className="inline-link" href="/">
@@ -491,7 +491,7 @@ export default function FormContent({
         </form>
       </div>
       <aside className="contact-aside">
-        <h2>Un échange humain, d'abord.</h2>
+        <h2>Un échange humain, d'abord</h2>
         <p>
           Je lis votre demande et je reviens vers vous selon mes disponibilités.
           Le support par e-mail vise une première réponse sous deux jours

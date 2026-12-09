@@ -1,27 +1,12 @@
 import { contactHref, SERVICES } from "@/lib/site";
-import {
-  ArrowRight,
-  Check,
-  Code2,
-  GitBranch,
-  Lightbulb,
-  SearchCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-
-const icons = {
-  web: Code2,
-  workflow: GitBranch,
-  spark: Sparkles,
-  search: SearchCheck,
-};
 
 export function ActionLink({
   href,
   children,
   variant = "primary",
-  arrow = true,
+  arrow = false,
 }) {
   return (
     <Link href={href} className={"btn btn-" + variant}>
@@ -31,39 +16,32 @@ export function ActionLink({
   );
 }
 
-export function SectionIntro({ eyebrow, title, children }) {
+export function SectionIntro({ title, children }) {
   return (
     <div className="section-intro">
-      <span className="eyebrow">{eyebrow}</span>
       <h2 className="h2">{title}</h2>
-      {children && <p className="lead">{children}</p>}
+      {children && <p>{children}</p>}
     </div>
   );
 }
 
-export function OfferGrid() {
+export function OfferList() {
   return (
-    <div className="card-grid">
-      {SERVICES.map((item) => {
-        const Icon = icons[item.icon];
-        return (
-          <article className="offer-card" key={item.key}>
-            <span className="offer-number">{item.number} / SOLUTION</span>
-            <span className="offer-icon">
-              <Icon size={26} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <h3>{item.title}</h3>
-            <p>{item.short}</p>
-            <div className="offer-example">
-              <span>Par exemple</span>
-              <p>{item.example}</p>
-            </div>
-            <Link className="inline-link" href={item.href}>
-              Découvrir l’offre <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </article>
-        );
-      })}
+    <div className="offer-cards">
+      {SERVICES.filter((item) => item.key !== "diagnostic-ia").map((item) => (
+        <article className="offer-card" key={item.key}>
+          <h3>{item.title}</h3>
+          <p>{item.short}</p>
+          <p className="offer-example">
+            <strong>Concrètement</strong>
+            {item.example}
+          </p>
+          <Link className="inline-link" href={item.href}>
+            En savoir plus
+            <span className="sr-only"> : {item.title}</span>
+          </Link>
+        </article>
+      ))}
     </div>
   );
 }
@@ -71,18 +49,12 @@ export function OfferGrid() {
 export function InfoCards({ items }) {
   return (
     <div className="info-grid">
-      {items.map((item) => {
-        const Icon = item.icon || Lightbulb;
-        return (
-          <article className="info-card" key={item.title}>
-            <span className="icon-box">
-              <Icon size={23} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </article>
-        );
-      })}
+      {items.map((item) => (
+        <article className="info-card" key={item.title}>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
     </div>
   );
 }
@@ -92,7 +64,7 @@ export function CheckList({ items }) {
     <ul className="simple-list">
       {items.map((item) => (
         <li key={item}>
-          <Check size={19} aria-hidden="true" />
+          <Check size={18} aria-hidden="true" />
           <span>{item}</span>
         </li>
       ))}
@@ -114,47 +86,33 @@ export function FAQ({ items }) {
 }
 
 export function CTABand({
-  title = "Parlons de ce qui ferait vraiment avancer votre activité.",
-  description = "Je prends le temps de comprendre votre besoin avant de proposer une solution et un devis adaptés.",
+  title = "Un projet en tête ?",
+  description = "Expliquez-moi en quelques lignes ce que vous voulez faire. Je vous réponds personnellement.",
   service = "",
   source = "bas-de-page",
 }) {
   return (
     <div className="cta-band">
-      <span className="eyebrow">La prochaine étape</span>
-      <h2 className="h2">{title}</h2>
-      <p>{description}</p>
+      <div>
+        <h2 className="h2">{title}</h2>
+        <p>{description}</p>
+      </div>
       <div className="btn-row">
-        <ActionLink href="/diagnostic-ia">
-          Diagnostic IA gratuit
-        </ActionLink>
-        <ActionLink
-          href={contactHref(service, source + "-projet")}
-          variant="light"
-        >
+        <ActionLink href={contactHref(service, source)}>
           Parler de mon projet
         </ActionLink>
+        <p className="cta-contact">
+          Ou appelez-moi au <a href="tel:+33767265366">07 67 26 53 66</a>
+        </p>
       </div>
     </div>
   );
 }
 
-export function PageHero({
-  eyebrow,
-  title,
-  children,
-  actions,
-  compact = false,
-  center = false,
-}) {
+export function PageHero({ title, children, actions }) {
   return (
-    <header
-      className={
-        "page-hero" + (compact ? " compact" : "") + (center ? " center" : "")
-      }
-    >
+    <header className="page-hero">
       <div className="container">
-        <span className="eyebrow">{eyebrow}</span>
         <h1 className="h1">{title}</h1>
         <p className="lead">{children}</p>
         {actions && <div className="btn-row">{actions}</div>}

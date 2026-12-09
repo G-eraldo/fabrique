@@ -21,7 +21,7 @@ export default async function GuidePage({ params }) {
   if (!guide) notFound();
   return (
     <>
-      <PageHero eyebrow="Guide pratique" title={guide.title} compact>
+      <PageHero title={guide.title}>
         {guide.intro}
       </PageHero>
       <article className="section-tight section-white">
@@ -36,12 +36,12 @@ export default async function GuidePage({ params }) {
           ))}
           <p>
             <Link className="inline-link" href={guide.related}>
-              {guide.relatedLabel} →
+              {guide.relatedLabel}
             </Link>
           </p>
           <p>
             <Link className="inline-link" href="/guides">
-              Tous les guides →
+              Tous les guides
             </Link>
           </p>
         </div>

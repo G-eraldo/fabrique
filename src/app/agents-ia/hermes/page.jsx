@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
 import {
   ActionLink,
   CTABand,
@@ -9,11 +8,10 @@ import {
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
-import { Boxes, Hand, ServerCog } from "lucide-react";
 
 export const metadata = pageMetadata(
-  "Assistants IA Hermes : Essentiel, Pro et Premium",
-  "Comparez les trois offres Hermes de La Fabrique du Code selon leurs capacités, intégrations et accompagnement. Sans tarif public : devis personnalisé après vérification technique.",
+  "Assistant IA Hermes : les trois offres",
+  "Comparez les offres Hermes Essentiel, Pro et Premium : capacités, intégrations et accompagnement. Devis personnalisé après vérification technique.",
   "/agents-ia/hermes",
 );
 
@@ -66,35 +64,25 @@ export default function HermesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Hermes · Assistants IA"
-        title="Trois niveaux d'accompagnement. Un cadre sur mesure."
+        title="Hermes : trois niveaux d'assistant IA"
         actions={
-          <>
-            <ActionLink href="/diagnostic-ia">
-              Demander mon diagnostic IA gratuit
-            </ActionLink>
-            <ActionLink
-              href={contactHref("agent-ia", "hermes-hero")}
-              variant="outline"
-            >
-              Parler de mon projet
-            </ActionLink>
-          </>
+          <ActionLink href={contactHref("agent-ia", "hermes-hero")}>
+            Parler de mon projet
+          </ActionLink>
         }
       >
-        Essentiel, Pro ou Premium : les offres se distinguent par le travail
-        attendu, la personnalisation et les intégrations vérifiées. Le périmètre
-        exact est toujours défini avant le devis.
+        Hermes est l&apos;assistant IA que j&apos;installe et que je configure
+        pour votre activité. Essentiel, Pro ou Premium : les niveaux se
+        distinguent par la personnalisation et le nombre d&apos;outils
+        connectés. Le contenu exact est fixé dans le devis.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
           <SectionIntro
-            eyebrow="Comparer les offres"
-            title="Choisir un niveau adapté à vos tâches."
+            title="Comparer les niveaux"
           >
-            Ce tableau indique le positionnement des offres. Les canaux,
-            opérations, outils, quotas et consommations sont confirmés après
-            étude technique ; aucune intégration n'est incluse sans validation.
+            Chaque connexion à un outil est testée avant d&apos;être incluse
+            dans votre offre.
           </SectionIntro>
           <div className="table-wrap">
             <table className="comparison">
@@ -118,53 +106,26 @@ export default function HermesPage() {
               </tbody>
             </table>
           </div>
-          <div className="pack-grid" style={{ marginTop: "1.2rem" }}>
-            {["Essentiel", "Pro", "Premium"].map((pack) => (
-              <div className="info-card" key={pack}>
-                <span className="badge badge-amber">Offre {pack}</span>
-                <h3 style={{ marginTop: "1rem" }}>Parlons de votre besoin</h3>
-                <p>Le contenu final et les limites sont définis sur devis.</p>
-                <div style={{ marginTop: "1.3rem" }}>
-                  <ActionLink
-                    href={contactHref(
-                      "diagnostic-ia",
-                      "hermes-pack-" + pack.toLowerCase(),
-                    )}
-                    variant="dark"
-                  >
-                    Demander mon diagnostic IA gratuit
-                  </ActionLink>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Deux façons de livrer"
-            title="Votre infrastructure, ou un environnement géré."
-          >
-            Le mode de livraison détermine la maintenance, les responsabilités
-            et la gestion des coûts de modèles.
-          </SectionIntro>
+            title="Deux façons de l'installer"
+          />
           <InfoCards
             items={[
               {
-                icon: ServerCog,
-                title: "Infrastructure du client",
-                text: "Vous détenez le serveur, les comptes et les clés API. J'installe et configure l'assistant ; la maintenance peut être facultative selon contrat.",
+                title: "Sur vos serveurs",
+                text: "Vous gardez vos comptes et vos accès. J'installe et je configure l'assistant ; la maintenance est en option.",
               },
               {
-                icon: Boxes,
-                title: "Infrastructure gérée",
-                text: "Un environnement client isolé est hébergé et maintenu par La Fabrique du Code. Les responsabilités, consommations et coûts sont précisés au contrat.",
+                title: "Hébergé par moi",
+                text: "Votre assistant tourne dans un espace séparé que j'héberge et que je maintiens. Les coûts sont précisés dans le contrat.",
               },
               {
-                icon: Hand,
-                title: "Contrôle humain",
-                text: "Les permissions sont minimales et révocables. Envoi engageant, suppression, décision financière ou traitement sensible demandent une validation humaine.",
+                title: "Dans les deux cas",
+                text: "L'assistant n'a que les accès nécessaires. Un envoi important, une suppression ou une décision financière passent par vous.",
               },
             ]}
           />
@@ -173,12 +134,8 @@ export default function HermesPage() {
       <section className="section-tight section-white">
         <div className="container">
           <SectionIntro
-            eyebrow="Questions fréquentes"
-            title="Décider avec les bonnes informations."
-          >
-            La capacité réelle de Hermes et de ses intégrations est vérifiée
-            dans votre cas d'usage.
-          </SectionIntro>
+            title="Questions fréquentes"
+          />
           <FAQ
             items={[
               [
@@ -204,7 +161,8 @@ export default function HermesPage() {
       <section className="section">
         <div className="container">
           <CTABand
-            title="Trouvons le bon niveau d'assistance pour votre activité."
+            title="Quel niveau vous correspond ?"
+            description="Décrivez ce que vous aimeriez confier à un assistant. Je vous propose le niveau adapté, sans vous survendre."
             service="agent-ia"
             source="hermes-bas"
           />

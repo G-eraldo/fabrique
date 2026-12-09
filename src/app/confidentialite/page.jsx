@@ -13,9 +13,7 @@ export default function ConfidentialitePage() {
   return (
     <>
       <PageHero
-        eyebrow="Vos données"
         title="Politique de confidentialité"
-        compact
       >
         Ces informations expliquent comment votre demande est reçue, suivie et
         protégée.

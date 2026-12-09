@@ -1,12 +1,19 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f5ef",
+  themeColor: "#fdfcfa",
 };
 
 export const metadata = {
@@ -16,14 +23,14 @@ export const metadata = {
     template: "%s | La Fabrique du Code",
   },
   description:
-    "Je crée des sites web, des automatisations n8n et des assistants IA adaptés aux professionnels de la Somme et de toute la France.",
+    "Gérald François crée des sites web sur mesure pour les artisans, commerçants, indépendants et PME de la Somme. Un seul interlocuteur et un devis personnalisé.",
   openGraph: {
     type: "website",
     locale: "fr_FR",
     siteName: "La Fabrique du Code",
-    title: "Développez votre activité. Automatisez le reste.",
+    title: "Votre site web, fabriqué sur mesure",
     description:
-      "Sites web, automatisations et assistants IA adaptés à votre entreprise.",
+      "Sites web sur mesure pour les artisans, commerçants, indépendants et PME de la Somme.",
     url: "https://lafabriqueducode.fr",
   },
   robots: { index: true, follow: true },
@@ -31,7 +38,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={display.variable}>
       <body>
         <a
           href="#contenu"

@@ -1,4 +1,3 @@
-import { Code2 } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
@@ -7,36 +6,26 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Link
-              href="/"
-              className="brand"
-              aria-label="La Fabrique du Code, accueil"
-            >
-              <span className="brand-mark">
-                <Code2 size={23} aria-hidden="true" />
-              </span>
-              <span className="brand-label">
-                <span>La Fabrique</span>
-                <span>du Code</span>
-              </span>
+            <Link href="/" className="brand">
+              La Fabrique <span>du Code</span>
             </Link>
             <p>
-              Sites web, automatisations et assistants IA conçus pour les
-              professionnels. Un interlocuteur unique, de la première idée à la
-              prise en main.
+              Sites web, automatisations et assistants IA pour les
+              professionnels. Basé dans la Somme, je travaille aussi à distance
+              partout en France.
             </p>
           </div>
           <div className="footer-col">
-            <h2>Solutions</h2>
+            <h2>Offres</h2>
             <Link href="/creation-site-web">Sites web</Link>
-            <Link href="/automatisations">Automatisations n8n</Link>
-            <Link href="/agents-ia/hermes">Assistants IA Hermes</Link>
+            <Link href="/automatisations">Automatisations</Link>
+            <Link href="/agents-ia">Assistants IA</Link>
             <Link href="/diagnostic-ia">Diagnostic IA gratuit</Link>
           </div>
           <div className="footer-col">
-            <h2>Explorer</h2>
+            <h2>Ressources</h2>
             <Link href="/realisations">Réalisations</Link>
-            <Link href="/solutions-metiers">Solutions par métier</Link>
+            <Link href="/solutions-metiers">Par métier</Link>
             <Link href="/guides">Guides</Link>
             <Link href="/a-propos">À propos</Link>
           </div>
@@ -47,7 +36,6 @@ export default function Footer() {
               contact@lafabriqueducode.fr
             </a>
             <a href="tel:+33767265366">07 67 26 53 66</a>
-            <span>Somme · Hauts-de-France · France</span>
           </div>
         </div>
         <div className="footer-bottom">

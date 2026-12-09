@@ -13,6 +13,8 @@ export function pageMetadata(title, description, path) {
       title,
       description,
       siteName: "La Fabrique du Code",
+      // Les pages qui définissent openGraph perdent l'image du dossier app : on la remet.
+      images: "/opengraph-image",
     },
   };
 }

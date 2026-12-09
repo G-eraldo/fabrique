@@ -1,102 +1,64 @@
 import {
   CTABand,
   InfoCards,
+  OfferList,
   PageHero,
   SectionIntro,
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowRight, Bot, GitBranch, Globe2, SearchCheck } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Sites web, automatisations et assistants IA",
-  "Découvrez les solutions de La Fabrique du Code : création de sites web, workflows n8n, assistants IA Hermes et diagnostic IA gratuit.",
+  "Sites web, automatisations et IA",
+  "Découvrez les offres de La Fabrique du Code : création de sites web, automatisations n8n, assistants IA Hermes et diagnostic IA gratuit.",
   "/services",
 );
-
-const offers = [
-  {
-    icon: Globe2,
-    title: "Création de sites web",
-    text: "Présenter votre activité, vendre en ligne ou créer un outil adapté à vos méthodes. Conception, développement, tests, hébergement géré et accompagnement selon le projet.",
-    href: "/creation-site-web",
-  },
-  {
-    icon: GitBranch,
-    title: "Automatisations n8n",
-    text: "Faire circuler les informations entre vos outils : demandes entrantes, rappels, synchronisations et workflows sur mesure, après vérification des comptes et API.",
-    href: "/automatisations",
-  },
-  {
-    icon: Bot,
-    title: "Assistants IA Hermes",
-    text: "Un assistant conversationnel professionnel, personnalisé à votre métier ou relié à vos outils selon les capacités effectivement validées.",
-    href: "/agents-ia/hermes",
-  },
-  {
-    icon: SearchCheck,
-    title: "Diagnostic IA gratuit",
-    text: "20 à 30 minutes d'échange pour comprendre vos tâches répétitives et identifier, lorsque possible, deux ou trois pistes d'amélioration.",
-    href: "/diagnostic-ia",
-  },
-];
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Solutions"
-        title="Des outils utiles à votre activité, à votre rythme."
-        compact
-      >
-        Je conçois des sites web, des automatisations n8n et des assistants IA.
-        Chaque projet est cadré selon vos objectifs, vos contraintes et un devis
-        personnalisé.
+      <PageHero title="Mes offres">
+        Un site web pour être trouvé et contacté. Des automatisations et un
+        assistant IA pour passer moins de temps sur l&apos;administratif. Chaque
+        projet commence par un échange et se termine par un devis clair.
       </PageHero>
       <section className="section-tight">
         <div className="container">
-          <div className="link-grid">
-            {offers.map((offer) => (
-              <Link className="link-card" href={offer.href} key={offer.href}>
-                <offer.icon size={27} color="#a26319" strokeWidth={1.8} />
-                <h3>{offer.title}</h3>
-                <p>{offer.text}</p>
-                <span className="inline-link">
-                  Découvrir <ArrowRight size={16} />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <h2 className="sr-only">Les offres</h2>
+          <OfferList />
+          <p className="offer-note">
+            Pas encore sûr de ce qu&apos;il vous faut ? Commencez par le{" "}
+            <Link className="text-link" href="/diagnostic-ia">
+              diagnostic gratuit
+            </Link>
+            .
+          </p>
         </div>
       </section>
       <section className="section section-white">
         <div className="container">
-          <SectionIntro
-            eyebrow="Ce qui est prévu"
-            title="Une solution livrée avec son contexte."
-          >
-            Je définis ce qui est inclus avant de construire. Cela évite les
-            promesses vagues et facilite la prise en main.
+          <SectionIntro title="Comment se passe un projet">
+            Vous savez ce qui sera livré avant que je commence.
           </SectionIntro>
           <InfoCards
             items={[
               {
-                title: "Cadrage",
-                text: "Objectifs, contenus, outils et contraintes sont examinés avant de fixer le périmètre.",
+                title: "On en parle",
+                text: "Votre activité, vos clients, vos outils actuels. Je vous propose ensuite une solution et un devis.",
               },
               {
-                title: "Réalisation et tests",
-                text: "Je vérifie les parcours, les erreurs et les cas d'usage prévus pour votre solution.",
+                title: "Je construis et je teste",
+                text: "Vous suivez l'avancement et validez les étapes importantes avant la mise en ligne.",
               },
               {
-                title: "Transmission",
-                text: "Documentation et explications adaptées, avec maintenance et support définis au contrat.",
+                title: "Je vous transmets",
+                text: "Mise en ligne, prise en main et documentation. Le support et la maintenance sont écrits dans le contrat.",
               },
             ]}
           />
         </div>
       </section>
-      <section className="section">
+      <section className="section-tight">
         <div className="container">
           <CTABand source="services" />
         </div>

@@ -1,44 +1,31 @@
 "use client";
 
-import { Code2, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
-  { label: "Solutions", href: "/services" },
+  { label: "Sites web", href: "/creation-site-web" },
+  { label: "Automatisations", href: "/automatisations" },
+  { label: "Assistants IA", href: "/agents-ia" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "Guides", href: "/guides" },
   { label: "À propos", href: "/a-propos" },
-];
-const mobileExtra = [
-  { label: "Création de sites web", href: "/creation-site-web" },
-  { label: "Automatisations n8n", href: "/automatisations" },
-  { label: "Assistants IA Hermes", href: "/agents-ia/hermes" },
-  { label: "Diagnostic IA gratuit", href: "/diagnostic-ia" },
 ];
 
 export default function Header() {
   const [openAtPath, setOpenAtPath] = useState(null);
   const pathname = usePathname();
   const open = openAtPath === pathname;
+  const current = (href) =>
+    pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
 
   return (
     <header className="site-header">
       <div className="container">
         <div className="site-header-inner">
-          <Link
-            href="/"
-            className="brand"
-            aria-label="La Fabrique du Code, accueil"
-          >
-            <span className="brand-mark">
-              <Code2 size={23} strokeWidth={2.3} aria-hidden="true" />
-            </span>
-            <span className="brand-label">
-              <span>La Fabrique</span>
-              <span>du Code</span>
-            </span>
+          <Link href="/" className="brand">
+            La Fabrique <span>du Code</span>
           </Link>
           <nav className="desktop-nav" aria-label="Navigation principale">
             {links.map((link) => (
@@ -46,12 +33,12 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className="nav-link"
-                aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={current(link.href)}
               >
                 {link.label}
               </Link>
             ))}
-            <Link className="btn btn-dark" href="/contact?source=entete">
+            <Link className="btn btn-primary" href="/contact?source=entete">
               Parler de mon projet
             </Link>
           </nav>
@@ -63,7 +50,7 @@ export default function Header() {
             aria-controls="mobile-navigation"
             onClick={() => setOpenAtPath(open ? null : pathname)}
           >
-            {open ? <X size={21} /> : <Menu size={21} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
         {open && (
@@ -72,10 +59,11 @@ export default function Header() {
             className="mobile-nav"
             aria-label="Navigation mobile"
           >
-            {[...links, ...mobileExtra].map((link) => (
+            {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={current(link.href)}
                 onClick={() => setOpenAtPath(null)}
               >
                 {link.label}
@@ -85,7 +73,7 @@ export default function Header() {
               href="/contact?source=menu-mobile"
               onClick={() => setOpenAtPath(null)}
             >
-              Parler de mon projet →
+              Parler de mon projet
             </Link>
           </nav>
         )}

@@ -1,351 +1,220 @@
-/* eslint-disable react/no-unescaped-entities */
-import AutomationDemo from "@/components/AutomationDemo";
 import {
   ActionLink,
+  CheckList,
   CTABand,
-  FAQ,
-  OfferGrid,
+  OfferList,
   SectionIntro,
 } from "@/components/Marketing";
 import { contactHref, SITE_URL } from "@/lib/site";
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  CircleDot,
-  Code2,
-  GitBranch,
-  Layers3,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata = { alternates: { canonical: SITE_URL } };
+export const metadata = {
+  title: {
+    absolute: "Créateur de sites web dans la Somme | La Fabrique du Code",
+  },
+  description:
+    "Gérald François crée des sites web sur mesure pour les artisans, commerçants, indépendants et PME de la Somme. Un seul interlocuteur et un devis personnalisé.",
+  alternates: { canonical: SITE_URL },
+};
 
-const faq = [
-  [
-    "Par quoi commencer si je ne sais pas quelle solution choisir ?",
-    "Le diagnostic IA gratuit permet de clarifier vos tâches et vos outils. Pour un projet de site web déjà identifié, vous pouvez aussi m'en parler directement.",
-  ],
-  [
-    "Travaillez-vous seulement dans la Somme ?",
-    "Je prospecte dans la Somme, à Amiens et en Hauts-de-France, et j'accompagne aussi des professionnels partout en France à distance.",
-  ],
-  [
-    "Y a-t-il un tarif fixe ?",
-    "Non. Je définis le périmètre, l'hébergement, les éventuelles API et la maintenance avec vous, puis je prépare un devis personnalisé.",
-  ],
-  [
-    "L'IA peut-elle tout faire à ma place ?",
-    "Un assistant peut préparer, classer ou proposer. Les actions sensibles restent soumises à votre validation et les accès sont limités au nécessaire.",
-  ],
+const work = [
+  {
+    title: "Institution du Sacré-Cœur",
+    text: "Réalisé pour une école et un collège · Breteuil",
+    image:
+      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636417/site_sacre_coeur_wflhdg.jpg",
+    url: "https://www.sacrecoeur-breteuil.fr/",
+  },
+  {
+    title: "Les Photos de Cécile",
+    text: "Réalisé pour une photographe · Amiens",
+    image:
+      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_1_i64sv4.jpg",
+    url: "https://lesphotosdececile.fr/",
+  },
+  {
+    title: "Maison JLA",
+    text: "Réalisé pour une boutique de bijoux en ligne",
+    image:
+      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_maison_jla_a0p4hr.jpg",
+    url: "https://maisonjla.fr/",
+  },
 ];
+
+// Extraits exacts d'avis Google (fiche La Fabrique du Code), coupés seulement aux « […] ».
+const reviews = [
+  {
+    name: "Cécile D.",
+    project: "Les Photos de Cécile, photographe",
+    text: "J’avais une idée bien précise de ce que je souhaitais, et Gérald a parfaitement su la comprendre et la retranscrire sur le site, exactement comme je l’avais imaginé. […] Un vrai gain de temps pour moi et une expérience beaucoup plus simple pour mes clients.",
+  },
+  {
+    name: "Julia T.",
+    project: "Maison JLA, bijoux en ligne",
+    text: "J’ai apprécié le fait qu’il prenne vraiment le temps d’écouter mes idées et de comprendre ce que je voulais. Le résultat est au-delà de ce que j’imaginais. Le site est professionnel, moderne, agréable à utiliser et surtout, il me ressemble vraiment.",
+  },
+  {
+    name: "Hélène G.",
+    project: "Hypn’Odyssée, association",
+    text: "Il a été rapide, à l’écoute et a tout de suite compris ce que je voulais. Il a su retranscrire l’esprit et les valeurs de notre association, et je suis vraiment ravie du résultat.",
+  },
+];
+
+const GOOGLE_REVIEWS_URL = "https://www.google.com/search?kgmid=/g/11ms2l124y";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              La Fabrique du Code · Solutions pour professionnels
-            </span>
+      <section className="home-hero">
+        <div className="container home-hero-grid">
+          <div>
             <h1 className="display">
-              Un site qui inspire confiance.
-              <br />
-              <span className="text-amber">
-                Une IA qui vous fait gagner du temps.
-              </span>
+              Votre site web, <em>fabriqué sur mesure</em>
             </h1>
             <p className="lead">
-              Je crée des sites web, des automatisations et des assistants IA
-              adaptés à votre entreprise, de la conception à l'accompagnement.
+              Je suis Gérald. Je crée des sites web pour les artisans,
+              commerçants, indépendants et PME de la Somme. Des sites clairs,
+              rapides et à votre image, pour que vos clients vous trouvent et
+              vous contactent. Et si vos journées se perdent en paperasse,
+              j&apos;automatise ce qui peut l&apos;être.
             </p>
             <div className="btn-row">
-              <ActionLink href="/diagnostic-ia">
-                Diagnostic IA gratuit
-              </ActionLink>
-              <ActionLink
-                href={contactHref("", "accueil-hero")}
-                variant="outline"
-              >
+              <ActionLink href={contactHref("", "accueil-hero")}>
                 Parler de mon projet
               </ActionLink>
-            </div>
-            <p className="hero-diagnostic-note">
-              <CheckCircle2 size={18} aria-hidden="true" />
-              <span>
-                <strong>20 à 30 minutes, sans engagement.</strong> Un échange sur
-                vos tâches et vos outils, puis des pistes concrètes par e-mail.
-              </span>
-            </p>
-            <p className="hero-note">
-              <strong>Un interlocuteur unique.</strong> Pour les indépendants,
-              artisans, commerces, restaurants et PME.
-            </p>
-          </div>
-          <div
-            className="hero-art"
-            aria-label="Un site web, une automatisation et un assistant IA reliés à votre activité"
-          >
-            <div className="art-top">
-              <span>Votre activité, mieux reliée</span>
-              <span className="art-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-            <p className="art-title">
-              Des outils qui avancent
-              <br />
-              dans le même sens.
-            </p>
-            <div className="flow-line" aria-hidden="true" />
-            <div className="flow-card">
-              <span className="flow-icon">
-                <Code2 size={22} aria-hidden="true" />
-              </span>
-              <span>
-                <small>Présence</small>
-                <strong>Un site qui vous ressemble</strong>
-              </span>
-            </div>
-            <div className="flow-card">
-              <span className="flow-icon">
-                <GitBranch size={22} aria-hidden="true" />
-              </span>
-              <span>
-                <small>Organisation</small>
-                <strong>Moins de tâches répétitives</strong>
-              </span>
-            </div>
-            <div className="flow-card">
-              <span className="flow-icon">
-                <Sparkles size={22} aria-hidden="true" />
-              </span>
-              <span>
-                <small>Assistance</small>
-                <strong>Une IA sous votre contrôle</strong>
+              <span className="hero-contact">
+                ou appelez le <a href="tel:+33767265366">07 67 26 53 66</a>
               </span>
             </div>
           </div>
+          <figure className="hero-shot">
+            <div className="work-image">
+              <Image
+                src="https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_1_i64sv4.jpg"
+                alt="Page d'accueil du site Les Photos de Cécile"
+                fill
+                sizes="(max-width: 800px) 100vw, 520px"
+                priority
+              />
+            </div>
+            <figcaption>
+              Les Photos de Cécile
+              <span>Réalisé pour une photographe · Amiens</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <div className="trust-strip">
-        <div className="container trust-grid">
-          <div className="trust-item">
-            <CircleDot size={19} aria-hidden="true" />
-            Un seul interlocuteur, du cadrage à la prise en main
-          </div>
-          <div className="trust-item">
-            <ShieldCheck size={19} aria-hidden="true" />
-            Des solutions cadrées, testées et documentées
-          </div>
-          <div className="trust-item">
-            <Layers3 size={19} aria-hidden="true" />
-            Somme, Hauts-de-France et France entière
-          </div>
-        </div>
-      </div>
-
-      <section className="section" id="solutions">
+      <section className="section section-ink">
         <div className="container">
-          <SectionIntro
-            eyebrow="Ce que je peux construire"
-            title="Quatre façons de faire avancer votre activité."
-          >
-            Un besoin précis ou simplement une idée à explorer : chaque solution
-            commence par votre réalité, vos outils et vos priorités.
+          <SectionIntro title="Ce que je fais pour vous">
+            Le site web d&apos;abord. Les automatisations et l&apos;IA quand
+            elles vous font vraiment gagner du temps.
           </SectionIntro>
-          <OfferGrid />
-        </div>
-      </section>
-
-      <section className="section section-white">
-        <div className="container split">
-          <div>
-            <span className="eyebrow">Le bon point de départ</span>
-            <h2 className="h2" style={{ margin: "1rem 0" }}>
-              Le numérique doit vous simplifier la journée.
-            </h2>
-            <p className="lead">
-              Un formulaire qui se perd, des copier-coller entre outils, un site
-              qui n'explique plus votre activité : ces frictions coûtent de
-              l'attention. Je cherche une solution utile avant de choisir la
-              technologie.
-            </p>
-            <div className="btn-row" style={{ marginTop: "1.7rem" }}>
-              <ActionLink href="/services" variant="dark">
-                Explorer les solutions
-              </ActionLink>
-            </div>
-          </div>
-          <div className="benefit-panel">
-            <div className="benefit-list">
-              <div className="benefit-item">
-                <CheckCircle2 size={22} />
-                <div>
-                  <strong>Être trouvé et compris</strong>
-                  <p>
-                    Un site lisible, rapide et adapté aux personnes que vous
-                    voulez toucher.
-                  </p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <CheckCircle2 size={22} />
-                <div>
-                  <strong>Retrouver du temps</strong>
-                  <p>
-                    Des workflows n8n pour organiser les tâches répétitives
-                    après vérification de vos outils.
-                  </p>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <CheckCircle2 size={22} />
-                <div>
-                  <strong>Garder la main</strong>
-                  <p>
-                    Des assistants IA avec des permissions limitées et des
-                    validations humaines pour les actions sensibles.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-dark">
-        <div className="container">
-          <SectionIntro
-            eyebrow="Ma méthode"
-            title="Une démarche claire, de la première discussion à la prise en main."
-          >
-            Je reste votre interlocuteur tout au long du projet. Le périmètre et
-            les responsabilités sont définis avant la réalisation.
-          </SectionIntro>
-          <div className="steps">
-            {[
-              [
-                "01 / ÉCOUTER",
-                "Comprendre",
-                "Votre activité, vos objectifs, les outils existants et vos contraintes.",
-              ],
-              [
-                "02 / CADRER",
-                "Proposer",
-                "Une solution faisable, un périmètre précis et un devis adapté.",
-              ],
-              [
-                "03 / CONSTRUIRE",
-                "Réaliser",
-                "Développement, configuration, tests et ajustements prévus ensemble.",
-              ],
-              [
-                "04 / TRANSMETTRE",
-                "Accompagner",
-                "Mise en ligne ou livraison, documentation et prise en main.",
-              ],
-            ].map(([number, title, text]) => (
-              <article className="step" key={number}>
-                <span className="step-num">{number}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+          <OfferList />
+          <p className="offer-note">
+            Vous ne savez pas par où commencer ? Le{" "}
+            <Link className="text-link" href="/diagnostic-ia">
+              diagnostic gratuit
+            </Link>{" "}
+            : 20 à 30 minutes au téléphone pour faire le point.
+          </p>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <SectionIntro
-            eyebrow="Sites web & automatisation"
-            title="Des sites à parcourir. Un exemple à explorer."
-          >
-            Découvrez deux sites clients publiés, puis explorez comment une
-            demande de devis pourrait être suivie et préparée avec n8n et Hermes.
+          <SectionIntro title="Quelques sites que j'ai fabriqués">
+            Ils sont en ligne, vous pouvez les visiter.
           </SectionIntro>
-          <div className="work-grid">
-            <article className="work-card">
-              <div className="work-image">
-                <Image
-                  src="https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636417/site_sacre_coeur_wflhdg.jpg"
-                  alt="Capture du site de l'Institution du Sacré-Cœur de Breteuil"
-                  fill
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                />
-              </div>
-              <div className="work-body">
-                <span className="badge">Projet client réalisé</span>
-                <h3>Institution du Sacré-Cœur</h3>
-                <p>
-                  Un site pour présenter l'école, le collège, la SEGPA et
-                  l'internat de Breteuil.
-                </p>
-                <a
-                  className="inline-link"
-                  href="https://www.sacrecoeur-breteuil.fr/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Voir le site <ArrowUpRight size={17} />
-                </a>
-              </div>
-            </article>
-            <article className="work-card">
-              <div className="work-image">
-                <Image
-                  src="https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_1_i64sv4.jpg"
-                  alt="Capture du site Les Photos de Cécile"
-                  fill
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                />
-              </div>
-              <div className="work-body">
-                <span className="badge">Projet client réalisé</span>
-                <h3>Les Photos de Cécile</h3>
-                <p>
-                  Une vitrine et un portfolio pour découvrir l'univers d'une
-                  photographe professionnelle.
-                </p>
-                <a
-                  className="inline-link"
-                  href="https://lesphotosdececile.fr/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Voir le site <ArrowUpRight size={17} />
-                </a>
-              </div>
-            </article>
+          <div className="home-work">
+            {work.map((item) => (
+              <a
+                key={item.title}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-image">
+                  <Image
+                    src={item.image}
+                    alt={"Page d'accueil du site " + item.title}
+                    fill
+                    sizes="(max-width: 560px) 100vw, (max-width: 800px) 50vw, 360px"
+                  />
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </a>
+            ))}
           </div>
-          <AutomationDemo />
-          <div style={{ marginTop: "1.5rem" }}>
-            <Link className="inline-link" href="/realisations">
-              Toutes les réalisations et démonstrations{" "}
-              <ArrowUpRight size={17} />
+          <p className="offer-note">
+            <Link className="text-link" href="/realisations">
+              Voir toutes les réalisations
             </Link>
-          </div>
+          </p>
         </div>
       </section>
 
-      <section className="section-tight section-white">
+      <section className="section section-white">
         <div className="container">
-          <SectionIntro
-            eyebrow="Questions fréquentes"
-            title="Avant de commencer."
-          >
-            Quelques réponses pour choisir le bon premier échange.
+          <SectionIntro title="Ce qu'en disent mes clients">
+            Des avis laissés sur ma fiche Google, notée 5,0 sur 5.
           </SectionIntro>
-          <FAQ items={faq} />
+          <div className="reviews">
+            {reviews.map((review) => (
+              <figure className="review" key={review.name}>
+                <blockquote>
+                  <p>{review.text}</p>
+                </blockquote>
+                <figcaption>
+                  {review.name}
+                  <span>{review.project}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="offer-note">
+            <a
+              className="text-link"
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lire tous les avis sur Google
+            </a>
+          </p>
         </div>
       </section>
+
+      <section className="section">
+        <div className="container split">
+          <div>
+            <h2 className="h2">
+              Un seul interlocuteur, du premier appel à la mise en ligne
+            </h2>
+            <p className="lead">
+              Je travaille seul et directement avec vous : la personne qui vous
+              écoute est celle qui construit votre site. Je suis basé dans la
+              Somme, autour d&apos;Amiens, et j&apos;accompagne aussi des
+              entreprises partout en France.
+            </p>
+            <Link className="inline-link" href="/a-propos">
+              En savoir plus sur moi
+            </Link>
+          </div>
+          <CheckList
+            items={[
+              "Un devis clair après un premier échange",
+              "L'hébergement géré dans les offres web",
+              "Des petites corrections incluses après la mise en ligne",
+              "Une prise en main et une documentation à la livraison",
+            ]}
+          />
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <CTABand source="accueil-bas" />

@@ -21,9 +21,7 @@ export default async function ContactPage({ searchParams }) {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Parlons de ce que vous voulez faire avancer."
-        compact
+        title="Parlons de ce que vous voulez faire avancer"
       >
         Une idée de site, une tâche à automatiser, un assistant IA à explorer ?
         Décrivez votre besoin en quelques étapes. Je vous recontacte
