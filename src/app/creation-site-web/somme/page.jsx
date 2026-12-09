@@ -8,12 +8,11 @@ import {
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
-import { ClipboardList, Map, Route } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Création de site web dans la Somme",
-  "Site vitrine, e-commerce ou outil sur mesure pour professionnels de la Somme. Un site adapté à votre zone réelle d'activité, avec hébergement et accompagnement sur devis.",
+  "Création de site internet dans la Somme",
+  "Site vitrine, boutique en ligne ou outil sur mesure pour les professionnels de la Somme. Hébergement et accompagnement sur devis.",
   "/creation-site-web/somme",
 );
 
@@ -21,8 +20,7 @@ export default function SommePage() {
   return (
     <>
       <PageHero
-        eyebrow="Création de site web · Somme"
-        title="Une présence web cohérente avec votre territoire et votre métier."
+        title="Un site internet pour votre activité dans la Somme"
         actions={
           <ActionLink href={contactHref("site-web", "web-somme")}>
             Demander un devis pour mon site
@@ -35,27 +33,21 @@ export default function SommePage() {
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            eyebrow="Un site à votre échelle"
-            title="Clarifier votre offre, au-delà d'une simple ville."
-          >
+          <SectionIntro title="Clarifier votre offre, au-delà d'une simple ville">
             Un contenu utile décrit votre service réel et le parcours de vos
             clients, sans multiplier des pages géographiques identiques.
           </SectionIntro>
           <InfoCards
             items={[
               {
-                icon: Map,
                 title: "Zone de service réelle",
                 text: "Nommer les communes, secteurs ou modalités de déplacement que vous assurez effectivement.",
               },
               {
-                icon: Route,
                 title: "Parcours selon le métier",
                 text: "Demande de devis, achat, réservation ou simple prise de contact : le site suit votre façon de travailler.",
               },
               {
-                icon: ClipboardList,
                 title: "Contenus vérifiés",
                 text: "Prestations, délais, informations pratiques et exemples sont préparés avec vous avant publication.",
               },
@@ -65,8 +57,7 @@ export default function SommePage() {
       </section>
       <section className="section">
         <div className="container prose-section">
-          <span className="eyebrow">Exemples d'usages</span>
-          <h2 className="h2">Pour un artisan, un commerce ou une PME.</h2>
+          <h2 className="h2">Pour un artisan, un commerce ou une PME</h2>
           <p>
             Un artisan peut expliquer ses interventions, le processus de devis
             et sa zone de déplacement. Un commerce peut présenter ses produits,
@@ -82,7 +73,7 @@ export default function SommePage() {
           </p>
           <p>
             <Link className="inline-link" href="/solutions-metiers">
-              Explorer les solutions par métier →
+              Explorer les solutions par métier
             </Link>
           </p>
         </div>
@@ -90,7 +81,7 @@ export default function SommePage() {
       <section className="section-tight">
         <div className="container">
           <CTABand
-            title="Construisons un site qui raconte votre activité dans la Somme."
+            title="Construisons un site qui raconte votre activité dans la Somme"
             service="site-web"
             source="web-somme-bas"
           />

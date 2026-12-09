@@ -34,7 +34,6 @@ export default async function SectorPage({ params }) {
   return (
     <>
       <PageHero
-        eyebrow="Solutions par métier"
         title={sector.title}
         actions={
           <ActionLink href={contactHref(sector.service, "metier-" + slug)}>
@@ -47,8 +46,7 @@ export default async function SectorPage({ params }) {
       <section className="section-tight section-white">
         <div className="container">
           <SectionIntro
-            eyebrow="Besoins concrets"
-            title="Les points à traiter en priorité."
+            title="Les points à traiter en priorité"
           >
             {sector.description}
           </SectionIntro>
@@ -63,9 +61,8 @@ export default async function SectorPage({ params }) {
       <section className="section">
         <div className="container split">
           <div>
-            <span className="eyebrow">Exemple de parcours</span>
             <h2 className="h2" style={{ margin: "1rem 0" }}>
-              Un site et des outils qui suivent votre travail.
+              Un site et des outils qui suivent votre travail
             </h2>
             <p className="lead">{sector.workflow}</p>
             <span className="badge badge-amber">
@@ -80,7 +77,7 @@ export default async function SectorPage({ params }) {
               finale et la maintenance sont détaillées dans un devis.
             </p>
             <Link className="inline-link" href="/creation-site-web">
-              En savoir plus sur la création web →
+              En savoir plus sur la création web
             </Link>
           </div>
         </div>
@@ -88,7 +85,7 @@ export default async function SectorPage({ params }) {
       <section className="section-tight">
         <div className="container">
           <CTABand
-            title="Parlons de votre métier et de vos vrais besoins."
+            title="Parlons de votre métier et de vos vrais besoins"
             service={sector.service}
             source={"metier-" + slug + "-bas"}
           />

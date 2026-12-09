@@ -96,7 +96,7 @@ export const guides = {
     relatedLabel: "Découvrir la création de sites web",
   },
   "cadrer-assistant-ia-entreprise": {
-    title: "Comment cadrer un assistant IA en entreprise ?",
+    title: "Cadrer un assistant IA en entreprise",
     description:
       "Tâches, permissions, validations humaines, coûts et maintenance : les questions à poser avant de mettre en place un assistant IA.",
     intro:

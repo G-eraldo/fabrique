@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
 export default function MentionsLegalesPage() {
   return (
     <>
-      <PageHero eyebrow="Informations légales" title="Mentions légales" compact>
+      <PageHero title="Mentions légales">
         Les informations relatives à l'édition du site lafabriqueducode.fr.
       </PageHero>
       <section className="section-tight section-white">

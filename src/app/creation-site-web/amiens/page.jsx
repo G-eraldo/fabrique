@@ -8,11 +8,10 @@ import {
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
-import { MapPinned, MessageCircle, Smartphone } from "lucide-react";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Création de site web à Amiens pour professionnels",
+  "Création de site web à Amiens",
   "Un site web clair pour les artisans, commerces et entreprises qui s'adressent aux clients d'Amiens. Création, hébergement géré et accompagnement sur devis.",
   "/creation-site-web/amiens",
 );
@@ -21,8 +20,7 @@ export default function AmiensPage() {
   return (
     <>
       <PageHero
-        eyebrow="Création de site web · Amiens"
-        title="Un site qui répond aux questions de vos clients à Amiens."
+        title="Un site qui répond aux questions de vos clients à Amiens"
         actions={
           <ActionLink href={contactHref("site-web", "web-amiens")}>
             Demander un devis pour mon site
@@ -36,8 +34,7 @@ export default function AmiensPage() {
       <section className="section-tight section-white">
         <div className="container">
           <SectionIntro
-            eyebrow="Pour être utile localement"
-            title="Des réponses concrètes avant le premier appel."
+            title="Des réponses concrètes avant le premier appel"
           >
             Une page locale ne sert que si elle aide vraiment la personne qui
             cherche un professionnel.
@@ -45,17 +42,14 @@ export default function AmiensPage() {
           <InfoCards
             items={[
               {
-                icon: MapPinned,
                 title: "Votre zone d'intervention",
                 text: "Présenter les quartiers ou communes que vous servez réellement, sans inventer d'adresse ou de bureau.",
               },
               {
-                icon: Smartphone,
                 title: "Une lecture facile sur mobile",
                 text: "Horaires, prestations, accès et contact visibles sans devoir parcourir tout le site.",
               },
               {
-                icon: MessageCircle,
                 title: "Une demande bien orientée",
                 text: "Un formulaire et des appels à l'action cohérents avec votre métier pour préparer le premier échange.",
               },
@@ -65,8 +59,7 @@ export default function AmiensPage() {
       </section>
       <section className="section">
         <div className="container prose-section">
-          <span className="eyebrow">Ma façon de travailler</span>
-          <h2 className="h2">Un contenu ancré dans votre activité.</h2>
+          <h2 className="h2">Un contenu ancré dans votre activité</h2>
           <p>
             Pour un commerce, le site peut clarifier l'offre, les horaires et le
             retrait si ce service existe. Pour un artisan, il peut expliquer les
@@ -83,7 +76,7 @@ export default function AmiensPage() {
           </p>
           <p>
             <Link className="inline-link" href="/creation-site-web">
-              Découvrir toute l'offre de création web →
+              Découvrir toute l'offre de création web
             </Link>
           </p>
         </div>
@@ -91,7 +84,7 @@ export default function AmiensPage() {
       <section className="section-tight">
         <div className="container">
           <CTABand
-            title="Votre activité mérite une présentation claire à Amiens."
+            title="Votre activité mérite une présentation claire à Amiens"
             service="site-web"
             source="web-amiens-bas"
           />
