@@ -8,7 +8,6 @@ export default function sitemap() {
     "/services",
     "/creation-site-web",
     "/creation-site-web/amiens",
-    "/creation-site-web/somme",
     "/automatisations",
     "/agents-ia",
     "/agents-ia/hermes",

@@ -127,13 +127,13 @@ export default function CreationSiteWebPage() {
           <SectionIntro title="Questions fréquentes" />
           <FAQ items={faq} />
           <p className="offer-note">
-            Vous êtes à Amiens ou dans la Somme ?{" "}
+            Vous êtes à Amiens ?{" "}
             <Link className="text-link" href="/creation-site-web/amiens">
               Création de site à Amiens
             </Link>{" "}
-            ·{" "}
-            <Link className="text-link" href="/creation-site-web/somme">
-              dans la Somme
+            · Avant de demander un devis :{" "}
+            <Link className="text-link" href="/guides/preparer-projet-site-web">
+              préparer son projet de site
             </Link>
           </p>
         </div>
