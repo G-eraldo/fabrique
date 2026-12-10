@@ -22,6 +22,7 @@ export default function Footer() {
             <Link href="/automatisations">Automatisations</Link>
             <Link href="/agents-ia">Assistants IA</Link>
             <Link href="/diagnostic-ia">Diagnostic IA gratuit</Link>
+            <Link href="/services">Toutes les offres</Link>
           </div>
           <div className="footer-col">
             <h2>Ressources</h2>
