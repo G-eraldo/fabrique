@@ -114,11 +114,15 @@ export default function Home() {
           </SectionIntro>
           <OfferList />
           <p className="offer-note">
-            Vous ne savez pas par où commencer ? Le{" "}
+            Vous hésitez ?{" "}
+            <Link className="text-link" href="/services">
+              Comparez les offres
+            </Link>{" "}
+            ou demandez un{" "}
             <Link className="text-link" href="/diagnostic-ia">
               diagnostic gratuit
             </Link>{" "}
-            : 20 à 30 minutes au téléphone pour faire le point.
+            de 20 à 30 minutes.
           </p>
         </div>
       </section>
