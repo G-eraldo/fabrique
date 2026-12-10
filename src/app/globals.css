@@ -658,6 +658,16 @@ img {
 .prose-section h2 {
   margin: 2rem 0 0.8rem;
 }
+.prose-section .guide-meta {
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.guide-meta a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .prose-section > h2:first-child {
   margin-top: 0;
 }

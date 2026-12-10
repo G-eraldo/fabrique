@@ -1,5 +1,6 @@
 export const guides = {
   "agent-ia-ou-automatisation": {
+    published: "2026-11-02",
     title: "Agent IA ou automatisation : que choisir ?",
     description:
       "Comprendre la différence entre un workflow déterministe et un assistant IA pour choisir le bon outil professionnel.",
@@ -32,6 +33,7 @@ export const guides = {
     relatedLabel: "Découvrir les automatisations n8n",
   },
   "que-peut-automatiser-n8n": {
+    published: "2026-11-02",
     title: "Que peut-on automatiser avec n8n ?",
     description:
       "Exemples concrets de workflows n8n pour demandes entrantes, rappels et synchronisation d'outils, avec leurs limites.",
@@ -64,6 +66,8 @@ export const guides = {
     relatedLabel: "Voir les cas d'usage n8n",
   },
   "preparer-projet-site-web": {
+    published: "2026-11-02",
+    updated: "2026-12-10",
     title: "Comment préparer son projet de site web ?",
     description:
       "Les questions utiles avant un devis de site vitrine, e-commerce ou développement web sur mesure.",
@@ -85,6 +89,13 @@ export const guides = {
         ],
       },
       {
+        title: "Un exemple : le site d'une photographe à Amiens",
+        paragraphs: [
+          "Pour Les Photos de Cécile, photographe à Amiens, le site ne se contente pas de montrer des photos. Ses clients peuvent réserver leurs tirages directement en ligne et acheter des cartes cadeaux.",
+          "Dans son avis, elle parle d'un vrai gain de temps pour elle et d'une expérience plus simple pour ses clients. C'est la question à se poser avant tout devis : qu'est-ce que le site doit vous éviter de faire ?",
+        ],
+      },
+      {
         title: "Prévoir la suite",
         paragraphs: [
           "Demandez qui mettra à jour le site, qui gère l'hébergement, ce qui est sauvegardé et comment obtenir du support. Le devis doit séparer les petites corrections contractuelles des nouvelles fonctionnalités.",
@@ -96,6 +107,7 @@ export const guides = {
     relatedLabel: "Découvrir la création de sites web",
   },
   "cadrer-assistant-ia-entreprise": {
+    published: "2026-11-02",
     title: "Cadrer un assistant IA en entreprise",
     description:
       "Tâches, permissions, validations humaines, coûts et maintenance : les questions à poser avant de mettre en place un assistant IA.",

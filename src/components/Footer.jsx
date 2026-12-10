@@ -18,6 +18,7 @@ export default function Footer() {
           <div className="footer-col">
             <h2>Offres</h2>
             <Link href="/creation-site-web">Sites web</Link>
+            <Link href="/creation-site-web/amiens">Site web à Amiens</Link>
             <Link href="/automatisations">Automatisations</Link>
             <Link href="/agents-ia">Assistants IA</Link>
             <Link href="/diagnostic-ia">Diagnostic IA gratuit</Link>
