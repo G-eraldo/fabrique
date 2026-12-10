@@ -2,7 +2,7 @@
 import {
   ActionLink,
   CTABand,
-  InfoCards,
+  FAQ,
   PageHero,
   SectionIntro,
 } from "@/components/Marketing";
@@ -12,67 +12,91 @@ import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Création de site web à Amiens",
-  "Un site web clair pour les artisans, commerces et entreprises qui s'adressent aux clients d'Amiens. Création, hébergement géré et accompagnement sur devis.",
+  "Création de sites web sur mesure à Amiens pour artisans, commerces et associations. Découvrez deux projets à Amiens et Rivery et demandez un devis.",
   "/creation-site-web/amiens",
 );
+
+const faq = [
+  [
+    "Combien coûte la création d'un site web à Amiens ?",
+    "Le devis dépend du nombre de pages, des contenus à préparer et des fonctions utiles, comme le paiement ou la réservation. Après un premier échange, je détaille ce qui est compris dans la création et l'hébergement.",
+  ],
+  [
+    "Intervenez-vous aussi autour d'Amiens ?",
+    "Oui. Je travaille avec des professionnels et des associations à Amiens, dans les communes voisines comme Rivery et ailleurs dans la Somme. Nous pouvons aussi faire le point à distance.",
+  ],
+];
 
 export default function AmiensPage() {
   return (
     <>
       <PageHero
-        title="Un site qui répond aux questions de vos clients à Amiens"
+        title="Création de sites web sur mesure à Amiens"
         actions={
           <ActionLink href={contactHref("site-web", "web-amiens")}>
             Demander un devis pour mon site
           </ActionLink>
         }
       >
-        Vous exercez à Amiens ou vous vous adressez à ses habitants ? Je
-        construis un site qui présente clairement vos prestations, vos
-        informations pratiques et la bonne façon de vous contacter.
+        Je suis Gérald François. Je crée des sites vitrines et des boutiques
+        en ligne pour les artisans, commerces, indépendants et associations
+        d'Amiens et des environs. Je m'occupe de la conception, de la mise en
+        ligne et de l'hébergement.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            title="Des réponses concrètes avant le premier appel"
-          >
-            Une page locale ne sert que si elle aide vraiment la personne qui
-            cherche un professionnel.
-          </SectionIntro>
-          <InfoCards
-            items={[
-              {
-                title: "Votre zone d'intervention",
-                text: "Présenter les quartiers ou communes que vous servez réellement, sans inventer d'adresse ou de bureau.",
-              },
-              {
-                title: "Une lecture facile sur mobile",
-                text: "Horaires, prestations, accès et contact visibles sans devoir parcourir tout le site.",
-              },
-              {
-                title: "Une demande bien orientée",
-                text: "Un formulaire et des appels à l'action cohérents avec votre métier pour préparer le premier échange.",
-              },
-            ]}
-          />
+          <SectionIntro title="Deux sites réalisés à Amiens et Rivery" />
+          <div className="work-grid">
+            <article className="work-card">
+              <div className="work-body">
+                <h3>Les Photos de Cécile, photographe à Amiens</h3>
+                <p>
+                  Le site réunit son portfolio et les tarifs de ses séances.
+                  Ses clients peuvent aussi commander un tirage ou personnaliser
+                  et payer un bon cadeau en ligne.
+                </p>
+                <a className="inline-link" href="https://lesphotosdececile.fr/">
+                  Visiter Les Photos de Cécile
+                </a>
+              </div>
+            </article>
+            <article className="work-card">
+              <div className="work-body">
+                <h3>Hypn’Odyssée Bien naître, association à Rivery</h3>
+                <p>
+                  Le site présente les ateliers parents-bébés et
+                  l'accompagnement à l'allaitement. Les familles peuvent
+                  consulter les prestations, trouver les coordonnées de
+                  l'association et demander la date du prochain Café Bien naître.
+                </p>
+                <a className="inline-link" href="https://hypnodyssee.fr/">
+                  Visiter Hypn’Odyssée Bien naître
+                </a>
+              </div>
+            </article>
+          </div>
+          <p className="offer-note">
+            <Link className="inline-link" href="/realisations#sites-clients">
+              Voir les autres sites clients
+            </Link>
+          </p>
         </div>
       </section>
       <section className="section">
         <div className="container prose-section">
-          <h2 className="h2">Un contenu ancré dans votre activité</h2>
+          <h2 className="h2">Ce que je prépare avec vous</h2>
           <p>
-            Pour un commerce, le site peut clarifier l'offre, les horaires et le
-            retrait si ce service existe. Pour un artisan, il peut expliquer les
-            types d'intervention et les secteurs couverts. Pour une entreprise
-            de services, il peut présenter la méthode et les questions
-            fréquentes. Je construis ces pages à partir d'informations vérifiées
-            avec vous.
+            On part de ce que vos clients cherchent avant de vous appeler.
+            Pour un artisan, ce sont souvent les communes desservies, les
+            types de travaux et la demande de devis. Pour un commerce, ce
+            sont les produits, les horaires et les modalités de retrait.
+            Je construis le site autour de ces informations.
           </p>
           <p>
-            La conception comprend le responsive, les bases du référencement
-            technique et une prise en main. J'assure l'hébergement dans mes
-            offres web ; les sauvegardes, la maintenance et les petites
-            corrections sont définies au contrat avec un plafond.
+            Le site est adapté au téléphone et je vous montre comment
+            l'utiliser après la mise en ligne. Le devis précise les pages,
+            les fonctions et les conditions d'hébergement. La maintenance
+            et les petites corrections sont définies au contrat.
           </p>
           <p>
             <Link className="inline-link" href="/creation-site-web">
@@ -81,10 +105,16 @@ export default function AmiensPage() {
           </p>
         </div>
       </section>
+      <section className="section-tight section-white">
+        <div className="container">
+          <SectionIntro title="Questions sur votre projet de site web" />
+          <FAQ items={faq} />
+        </div>
+      </section>
       <section className="section-tight">
         <div className="container">
           <CTABand
-            title="Votre activité mérite une présentation claire à Amiens"
+            title="Parlons de votre projet à Amiens"
             service="site-web"
             source="web-amiens-bas"
           />

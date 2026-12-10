@@ -1,6 +1,7 @@
 import { CTABand, PageHero, SectionIntro } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Réalisations et démonstrations",
@@ -93,9 +94,16 @@ export default function RealisationsPage() {
         Des sites en ligne que vous pouvez visiter, et deux maquettes pour vous
         donner des idées.
       </PageHero>
-      <section className="section-tight">
+      <section className="section-tight" id="sites-clients">
         <div className="container">
-          <SectionIntro title="Sites clients" />
+          <SectionIntro title="Sites clients">
+            Retrouvez les projets des Photos de Cécile et d’Hypn’Odyssée
+            sur la page{" "}
+            <Link className="inline-link" href="/creation-site-web/amiens">
+              création de site web à Amiens
+            </Link>
+            .
+          </SectionIntro>
           <div className="work-grid">
             {clients.map((item) => (
               <WorkCard key={item.title} item={item} />
