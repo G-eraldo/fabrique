@@ -15,10 +15,10 @@ export default function Home() {
     <>
       <div className="home">
         <div className="masthead">
-          <h1>Studio web indépendant</h1>
+          <h1>Création de sites internet</h1>
           <p>
-            Sites vitrines et boutiques en ligne par Gérald François, dans la
-            Somme.
+            La Fabrique du Code, studio indépendant de Gérald François dans la
+            Somme. Sites vitrines et boutiques en ligne.
           </p>
         </div>
         <Showcase />
@@ -27,10 +27,13 @@ export default function Home() {
         <h2 className="marker">Expertises</h2>
         <div>
           <p>
-            Pour Cécile, photographe à{" "}
-            <Link href="/creation-site-web/amiens">Amiens</Link>, j’ai réuni sur
-            le même site ses galeries, la commande de tirages et les bons
-            cadeaux à personnaliser.
+            Je crée et j’héberge des sites pour les artisans, les commerces et
+            les associations de la Somme et à distance partout en France. Pour{" "}
+            <Link href="/creation-site-web/amiens">
+              Les Photos de Cécile à Amiens
+            </Link>
+            , j’ai réuni les galeries, la commande de tirages et les bons
+            cadeaux sur un même site.
           </p>
           <Link className="inline-link" href="/realisations">
             Découvrir les projets du studio

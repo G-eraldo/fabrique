@@ -47,10 +47,10 @@ export default function AmiensPage() {
           </ActionLink>
         }
       >
-        Je suis Gérald François. Je crée des sites vitrines et des boutiques en
-        ligne pour les artisans, commerces, indépendants et associations
-        d'Amiens et des environs. Je m'occupe de la conception, de la mise en
-        ligne et de l'hébergement.
+        Vous cherchez un développeur freelance à Amiens ou dans les environs ?
+        Je suis Gérald François, fondateur de La Fabrique du Code à Guillemont.
+        J’ai créé le site de la photographe Les Photos de Cécile à Amiens et
+        celui de l’association Hypn’Odyssée à Rivery.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
@@ -104,10 +104,13 @@ export default function AmiensPage() {
             site autour de ces informations.
           </p>
           <p>
-            Le site est adapté au téléphone et je vous montre comment l'utiliser
-            après la mise en ligne. Le devis précise les pages, les fonctions et
-            les conditions d'hébergement. La maintenance et les petites
-            corrections sont définies au contrat.
+            Je conçois et j’héberge votre site vitrine ou votre boutique en
+            ligne. Le devis précise les pages, les fonctions et les conditions
+            d’hébergement. Pour évaluer deux propositions, vous pouvez{" "}
+            <Link href="/guides/prix-site-internet#comparateur">
+              comparer le coût des devis sur trois ans
+            </Link>
+            .
           </p>
           <p>
             <Link className="inline-link" href="/creation-site-web">

@@ -1,7 +1,9 @@
+import JsonLd, { author } from "@/components/JsonLd";
 import { PageHero, SectionIntro } from "@/components/Marketing";
 import Project from "@/components/Project";
 import { projects, reviews, reviewsUrl } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,15 +31,21 @@ export default function RealisationsPage() {
   return (
     <>
       <PageHero title="Sites réalisés">
-        De la commande d’un bijou à la recherche d’un internat, voici quatre
-        projets du studio. Chaque capture ouvre le site en ligne.
+        Quatre sites internet créés par Gérald François chez La Fabrique du
+        Code. Chaque capture ouvre le site du client. Ses mentions légales
+        précisent le rôle du studio.
       </PageHero>
       <section className="section-tight section-white" id="sites-clients">
         <div className="container">
           <h2 className="sr-only">Sites clients</h2>
           <div className="work-grid">
             {projects.map((item, index) => (
-              <Project key={item.id} item={item} preload={index === 0} />
+              <Project
+                key={item.id}
+                item={item}
+                preload={index === 0}
+                showCredit
+              />
             ))}
           </div>
           <p className="offer-note">
@@ -47,6 +55,28 @@ export default function RealisationsPage() {
           </p>
         </div>
       </section>
+      <JsonLd
+        data={{
+          "@type": "CollectionPage",
+          url: SITE_URL + "/realisations",
+          name: "Sites réalisés par La Fabrique du Code",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: projects.map((project, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "WebSite",
+                name: project.title,
+                url: project.url,
+                image: SITE_URL + project.image,
+                description: project.description,
+                creator: { "@id": author["@id"] },
+              },
+            })),
+          },
+        }}
+      />
       <section className="section" id="avis">
         <div className="container">
           <SectionIntro title="Les retours de Cécile, Julia et Hélène" />

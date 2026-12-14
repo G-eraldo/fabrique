@@ -1,4 +1,5 @@
 import JsonLd, { author } from "@/components/JsonLd";
+import QuoteComparison from "@/components/QuoteComparison";
 import { PageHero } from "@/components/Marketing";
 import { guides } from "@/lib/guideContent";
 import { pageMetadata } from "@/lib/seo";
@@ -62,11 +63,46 @@ export default async function GuidePage({ params }) {
             )}
           </p>
           {guide.sections.map((section) => (
-            <section key={section.title} style={{ marginBottom: "2.6rem" }}>
+            <section
+              id={section.id}
+              key={section.title}
+              style={{ marginBottom: "2.6rem" }}
+            >
               <h2 className="h3">{section.title}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.comparison && (
+                <div
+                  className="table-wrap"
+                  role="region"
+                  aria-label={section.title}
+                  tabIndex={0}
+                >
+                  <table className="comparison">
+                    <caption className="sr-only">{section.title}</caption>
+                    <thead>
+                      <tr>
+                        {section.comparison.headings.map((label) => (
+                          <th key={label} scope="col">
+                            {label}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.comparison.rows.map(([label, use, question]) => (
+                        <tr key={label}>
+                          <th scope="row">{label}</th>
+                          <td>{use}</td>
+                          <td>{question}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {section.calculator && <QuoteComparison />}
               {section.checklist && (
                 <ul className="guide-list">
                   {section.checklist.map((task) => (
@@ -79,6 +115,11 @@ export default async function GuidePage({ params }) {
                   ))}
                 </ul>
               )}
+              {section.links?.map(([label, url]) => (
+                <p key={url}>
+                  <Link href={url}>{label}</Link>
+                </p>
+              ))}
             </section>
           ))}
           <p>

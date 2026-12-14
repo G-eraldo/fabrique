@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Guides pratiques : web, n8n et IA",
-  "Les guides de Gérald François pour préparer votre projet de site, choisir une automatisation avec n8n ou définir les tâches de votre assistant IA.",
+  "Guides de création web, n8n et IA",
+  "Choisissez un prestataire web, comparez deux devis et préparez votre site internet avec les guides de Gérald François. Retrouvez aussi ses conseils sur n8n et l’IA.",
   "/guides",
 );
 

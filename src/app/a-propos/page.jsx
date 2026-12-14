@@ -1,3 +1,4 @@
+import JsonLd, { author } from "@/components/JsonLd";
 import { ActionLink, PageHero } from "@/components/Marketing";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
@@ -18,9 +19,9 @@ export default function AProposPage() {
           <ActionLink href={contactHref("", "a-propos")}>M’écrire</ActionLink>
         }
       >
-        La Fabrique du Code, c’est mon studio à Guillemont, dans la Somme. Quand
-        vous appelez, c’est moi qui décroche. C’est aussi moi qui dessine et
-        développe votre site.
+        Je suis Gérald François, développeur web indépendant et fondateur de La
+        Fabrique du Code à Guillemont, dans la Somme. Quand vous appelez, c’est
+        moi qui décroche. C’est aussi moi qui dessine et développe votre site.
       </PageHero>
       <section id="gerald" className="section section-white">
         <div className="container split">
@@ -51,8 +52,11 @@ export default function AProposPage() {
             <h2 className="h3">Une fois le site en ligne</h2>
             <p>
               Je vous montre les gestes que vous aurez à refaire et je vous
-              laisse une documentation. Je travaille dans la Somme et à distance
-              partout en France.
+              laisse une documentation. Je propose la{" "}
+              <Link href="/creation-site-web">
+                création et l’hébergement de sites internet
+              </Link>{" "}
+              dans la Somme et à distance partout en France.
             </p>
             <p>
               J’ai rassemblé les questions qui reviennent avant un devis dans
@@ -61,6 +65,9 @@ export default function AProposPage() {
           </div>
         </div>
       </section>
+      <JsonLd
+        data={{ "@type": "AboutPage", url: author.url, mainEntity: author }}
+      />
     </>
   );
 }

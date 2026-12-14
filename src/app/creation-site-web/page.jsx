@@ -7,33 +7,34 @@ import {
   SectionIntro,
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
-import { contactHref } from "@/lib/site";
+import { contactHref, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Project from "@/components/Project";
 import { projects } from "@/lib/projects";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Création de site vitrine et e-commerce",
-  "Sites vitrines, e-commerce et développements web sur mesure pour les professionnels de la Somme et de toute la France. Devis personnalisé et accompagnement.",
+  "Création de site internet sur mesure",
+  "Gérald François, développeur freelance dans la Somme, crée et héberge votre site vitrine ou e-commerce partout en France. Consultez ses projets et demandez un devis.",
   "/creation-site-web",
 );
 
 const faq = [
   [
-    "Combien coûte un site ?",
-    "Cela dépend du nombre de pages, des fonctionnalités et des contenus à préparer. Je vous envoie un devis détaillé après un premier échange.",
+    "Combien coûte la création d’un site internet ?",
+    "La Fabrique du Code travaille sur devis. Le nombre de pages, la préparation des textes et des photos, la réservation ou le paiement font varier le prix. Je précise le coût de la création et les frais d’hébergement pour que vous puissiez prévoir les dépenses après la mise en ligne.",
   ],
   [
     "Combien de temps faut-il pour créer un site ?",
-    "Le délai dépend surtout des contenus et de vos validations. Je vous donne un calendrier avec le devis.",
+    "Je joins un calendrier au devis. Si vous avez une date d’ouverture, indiquez-la dès le premier échange avec la liste des textes, photos et produits déjà prêts. Nous pourrons décider ce qui doit être en ligne ce jour-là et ce qui peut attendre.",
   ],
   [
-    "L'hébergement est-il compris ?",
-    "Oui, j'héberge les sites que je crée. Les sauvegardes, le support et les coûts sont précisés dans le devis.",
+    "Qui héberge le site et répond en cas de problème ?",
+    "J’héberge les sites que je crée. Le devis précise le coût, les sauvegardes et les conditions du support. Pour une demande par e-mail, je vous donne une première réponse sous deux jours ouvrés.",
   ],
   [
     "Puis-je modifier mon site après sa mise en ligne ?",
-    "Les petites corrections sont incluses dans une limite fixée au contrat. Une nouvelle fonctionnalité ou une refonte fait l'objet d'un devis séparé.",
+    "Les petites corrections sont incluses dans une limite fixée au contrat. Une nouvelle fonctionnalité ou une refonte fait l’objet d’un devis séparé.",
   ],
   [
     "Mon site sera-t-il bien placé sur Google ?",
@@ -47,7 +48,7 @@ export default function CreationSiteWebPage() {
       <PageHero
         title={
           <>
-            Création de <em>sites web</em>
+            Création de <em>site internet</em> sur mesure
           </>
         }
         trail={[
@@ -60,9 +61,10 @@ export default function CreationSiteWebPage() {
           </ActionLink>
         }
       >
-        Une personne découvre votre travail sur son téléphone. Peut-elle
-        vérifier un tarif, demander un devis ou passer commande sans vous
-        appeler ? Je conçois votre site autour de ces gestes.
+        La Fabrique du Code est le studio de Gérald François, développeur web
+        indépendant dans la Somme. Je crée et j’héberge des sites vitrines et
+        des boutiques en ligne pour les artisans, commerçants, indépendants et
+        associations, à Amiens et à distance partout en France.
       </PageHero>
       <section className="section section-white">
         <div className="container split">
@@ -90,29 +92,102 @@ export default function CreationSiteWebPage() {
       </section>
       <section className="section-tight">
         <div className="container">
-          <SectionIntro title="Vitrine, boutique ou outil sur mesure ?">
-            Le choix dépend de ce que vous vendez et de la façon dont vos
-            clients vous contactent.
+          <SectionIntro title="Site vitrine, boutique ou portfolio ?">
+            Que doit pouvoir faire votre client depuis son téléphone ? Voici
+            trois exemples tirés de sites que j’ai réalisés.
           </SectionIntro>
           <InfoCards
             items={[
               {
                 title: "Site vitrine",
-                text: "Présenter votre métier, vos prestations et vos réalisations, et recevoir des demandes de devis.",
+                text: (
+                  <>
+                    Pour présenter vos prestations et recevoir des demandes, un
+                    site vitrine suffit souvent. Chez{" "}
+                    <Link
+                      className="text-link"
+                      href="/realisations#hypnodyssee"
+                    >
+                      Hypn’Odyssée à Rivery
+                    </Link>
+                    , les familles consultent les ateliers puis contactent
+                    l’association pour la prochaine date.
+                  </>
+                ),
               },
               {
                 title: "Boutique en ligne",
-                text: "Vendre vos produits avec un catalogue, un panier et le paiement en ligne.",
+                text: (
+                  <>
+                    Si le client choisit et paie un produit en ligne, il faut
+                    prévoir le catalogue, le panier et la livraison. Pour{" "}
+                    <Link className="text-link" href="/realisations#maison-jla">
+                      Maison JLA
+                    </Link>
+                    , j’ai relié les collections de bijoux aux fiches produits
+                    et au paiement.
+                  </>
+                ),
               },
               {
-                title: "Outil sur mesure",
-                text: "Un espace client, une réservation ou un outil interne quand une solution toute faite ne suffit pas.",
+                title: "Portfolio avec vente en ligne",
+                text: (
+                  <>
+                    Votre activité peut réunir les deux besoins. Sur{" "}
+                    <Link
+                      className="text-link"
+                      href="/creation-site-web/amiens"
+                    >
+                      Les Photos de Cécile à Amiens
+                    </Link>
+                    , on peut parcourir les galeries, commander des tirages ou
+                    offrir une séance sans en fixer la date.
+                  </>
+                ),
               },
             ]}
           />
         </div>
       </section>
       <section className="section-tight section-white">
+        <div className="container split">
+          <div>
+            <h2 className="h2">Que demander pour obtenir un devis précis ?</h2>
+            <Link
+              className="inline-link"
+              href="/guides/qui-peut-creer-mon-site-internet"
+            >
+              Choisir entre un freelance, une agence et un outil en ligne
+            </Link>
+          </div>
+          <div className="prose-section">
+            <p>
+              Décrivez une demande que vous recevez souvent. Pour un{" "}
+              <Link href="/solutions-metiers/artisans">artisan</Link>, « je veux
+              savoir où se trouve le chantier et quelle surface est à peindre »
+              me permet de prévoir les champs du formulaire et le contenu du
+              message que vous recevrez.
+            </p>
+            <p>
+              Pour un{" "}
+              <Link href="/solutions-metiers/restaurants">restaurant</Link>, la
+              différence entre « recevoir une demande de table » et « confirmer
+              la réservation immédiatement » change le devis. Dans le second
+              cas, il faut vérifier les disponibilités dans votre logiciel avant
+              de répondre au client.
+            </p>
+            <p>
+              Précisez aussi qui fournira les textes et les photos. Pour
+              comparer les propositions, additionnez la création, le nom de
+              domaine, l’hébergement et le suivi sur une même durée.
+            </p>
+            <Link href="/guides/prix-site-internet">
+              Voir les repères de prix et comparer deux devis sur trois ans
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="section-tight">
         <div className="container">
           <SectionIntro title="Questions fréquentes" />
           <FAQ items={faq} />
@@ -127,6 +202,15 @@ export default function CreationSiteWebPage() {
           </p>
         </div>
       </section>
+      <JsonLd
+        data={{
+          "@type": "WebPage",
+          url: SITE_URL + "/creation-site-web",
+          name: "Création de site internet sur mesure",
+          mainEntity: { "@id": SITE_URL + "/creation-site-web#service" },
+          isPartOf: { "@id": SITE_URL + "/#site" },
+        }}
+      />
     </>
   );
 }

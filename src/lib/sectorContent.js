@@ -5,7 +5,7 @@ export const sectors = {
     description:
       "Présentez vos chantiers et vos communes d’intervention. Un formulaire de devis recueille les premiers détails pendant que vous travaillez.",
     intro:
-      "Quand vous êtes sur un chantier, vous ne pouvez pas toujours décrocher. Votre site peut déjà répondre à deux questions. Faites-vous ce type de travaux ? Vous déplacez-vous jusqu’à chez moi ?",
+      "Chez La Fabrique du Code, je crée des sites vitrines pour les artisans de la Somme et de toute la France. Pendant que vous êtes sur un chantier, vos clients peuvent vérifier si vous intervenez chez eux et vous envoyer une demande de devis.",
     problems: [
       {
         title: "Montrer votre travail",
@@ -31,7 +31,7 @@ export const sectors = {
     description:
       "Mettez en ligne votre carte, vos horaires et vos options de réservation. Découvrez les possibilités de rappel pour les tables réservées.",
     intro:
-      "Un client regarde votre carte depuis son téléphone à midi. Il veut savoir si vous êtes ouvert ce soir et réserver pour quatre. Je construis votre site autour de ce parcours.",
+      "À midi, un client regarde votre carte sur son téléphone. Il veut savoir si vous ouvrez ce soir et réserver pour quatre. Chez La Fabrique du Code, je crée des sites de restaurants qui réunissent la carte, les horaires et la réservation.",
     problems: [
       {
         title: "Lire la carte",

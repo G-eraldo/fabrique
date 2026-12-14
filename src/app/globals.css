@@ -1466,7 +1466,7 @@ button:disabled {
     min-height: 5rem;
   }
   .masthead h1 {
-    font-size: min(14.2vw, 5.3rem);
+    font-size: min(12.8vw, 5.3rem);
     line-height: 1.19;
   }
   .masthead p {

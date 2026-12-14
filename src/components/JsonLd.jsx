@@ -2,12 +2,20 @@ import { reviewsUrl } from "@/lib/projects";
 import { SERVICES, SITE_URL } from "@/lib/site";
 
 const business = { "@id": SITE_URL + "/#entreprise" };
+const areaServed = [
+  { "@type": "City", name: "Amiens" },
+  { "@type": "AdministrativeArea", name: "Somme" },
+  { "@type": "AdministrativeArea", name: "Hauts-de-France" },
+  { "@type": "Country", name: "France" },
+];
+
 export const author = {
   "@type": "Person",
   "@id": SITE_URL + "/a-propos#gerald",
   name: "Gérald François",
   url: SITE_URL + "/a-propos",
   jobTitle: "Développeur web indépendant",
+  worksFor: business,
 };
 
 const site = {
@@ -28,7 +36,7 @@ const site = {
       logo: SITE_URL + "/logo.webp",
       image: SITE_URL + "/opengraph-image",
       description:
-        "Création de sites web sur mesure, automatisations et assistants IA pour les professionnels de la Somme.",
+        "Studio web indépendant de Gérald François à Guillemont dans la Somme. Création et hébergement de sites vitrines et e-commerce, automatisations et assistants IA en France.",
       telephone: "+33767265366",
       email: "contact@lafabriqueducode.fr",
       address: {
@@ -40,13 +48,8 @@ const site = {
       },
       founder: author,
       sameAs: [reviewsUrl],
-      areaServed: [
-        { "@type": "City", name: "Amiens" },
-        { "@type": "AdministrativeArea", name: "Somme" },
-        { "@type": "AdministrativeArea", name: "Hauts-de-France" },
-        { "@type": "Country", name: "France" },
-      ],
-      makesOffer: SERVICES.map(({ title, short, href }) => ({
+      areaServed,
+      makesOffer: SERVICES.map(({ title, short, href, key }) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
@@ -55,6 +58,14 @@ const site = {
           name: title,
           description: short,
           provider: business,
+          ...(key === "site-web" && {
+            areaServed,
+            serviceType: [
+              "Création de site vitrine",
+              "Création de boutique en ligne",
+              "Hébergement web",
+            ],
+          }),
         },
       })),
     },

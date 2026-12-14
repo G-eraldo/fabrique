@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-export default function Project({ item, preload = false }) {
+export default function Project({ item, preload = false, showCredit = false }) {
   return (
-    <article className="work-card">
+    <article className="work-card" id={item.id}>
       <a
         href={item.url}
         className="project-link"
@@ -29,6 +29,14 @@ export default function Project({ item, preload = false }) {
         </div>
       </a>
       <p>{item.description}</p>
+      {showCredit && (
+        <a
+          className="text-link inline-block mt-2 text-sm"
+          href={new URL("/mentions-legales", item.url).href}
+        >
+          Crédits du site <span className="sr-only">de {item.title}</span>
+        </a>
+      )}
     </article>
   );
 }
