@@ -249,19 +249,11 @@ button:disabled {
 .brand {
   display: block;
   width: clamp(7rem, 9.4vw, 9.8rem);
-  aspect-ratio: 1.8;
-  position: relative;
-  overflow: hidden;
-  mix-blend-mode: multiply;
 }
-.brand img {
-  position: absolute;
-  width: 126%;
-  max-width: none;
+.brand svg {
+  display: block;
+  width: 100%;
   height: auto;
-  top: -57%;
-  left: -15%;
-  filter: brightness(1.12) contrast(1.08) saturate(0.85);
 }
 .site-header nav {
   display: flex;

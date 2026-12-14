@@ -1,5 +1,14 @@
 export const projects = [
   {
+    id: "hypnodyssee",
+    title: "Hypn’Odyssée Bien naître",
+    category: "Site vitrine · Association",
+    description:
+      "À Rivery, près d’Amiens, les parents peuvent consulter les ateliers de l’association et contacter l’équipe pour être accompagnés dans l’allaitement.",
+    image: "/hypnodyssee.webp",
+    url: "https://hypnodyssee.fr/",
+  },
+  {
     id: "maison-jla",
     title: "Maison JLA",
     category: "E-commerce · Bijoux",
@@ -25,15 +34,6 @@ export const projects = [
       "À Breteuil, une même adresse permet aux familles de s’informer sur l’école, le collège, la SEGPA et l’internat.",
     image: "/projets/sacre-coeur.webp",
     url: "https://www.sacrecoeur-breteuil.fr/",
-  },
-  {
-    id: "hypnodyssee",
-    title: "Hypn’Odyssée Bien naître",
-    category: "Site vitrine · Association",
-    description:
-      "À Rivery, près d’Amiens, les parents peuvent consulter les ateliers de l’association et contacter l’équipe pour être accompagnés dans l’allaitement.",
-    image: "/hypnodyssee.webp",
-    url: "https://hypnodyssee.fr/",
   },
 ];
 
