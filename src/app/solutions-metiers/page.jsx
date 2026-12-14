@@ -1,5 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
-import { CTABand, PageHero } from "@/components/Marketing";
+import { PageHero } from "@/components/Marketing";
 import { sectors } from "@/lib/sectorContent";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -14,13 +13,17 @@ export default function SolutionsMetiersPage() {
   return (
     <>
       <PageHero
-        title="Votre métier d'abord. Les outils ensuite"
+        title={
+          <>
+            Un site adapté à <em>votre métier</em>
+          </>
+        }
       >
-        Un restaurant n'a pas les mêmes besoins qu'un artisan. Ces pages
-        montrent ce qu'un site ou une automatisation peut changer dans votre
-        métier.
+        Pendant le service ou sur un chantier, il est parfois difficile de
+        répondre au téléphone. Quelles demandes votre site peut-il déjà prendre
+        en charge ?
       </PageHero>
-      <section className="section-tight">
+      <section className="section-tight section-white">
         <div className="container">
           <h2 className="sr-only">Les métiers</h2>
           <div className="link-grid">
@@ -36,11 +39,6 @@ export default function SolutionsMetiersPage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <CTABand source="metiers-index" />
         </div>
       </section>
     </>

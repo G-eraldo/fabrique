@@ -1,136 +1,104 @@
-import { CTABand, PageHero, SectionIntro } from "@/components/Marketing";
+import { PageHero, SectionIntro } from "@/components/Marketing";
+import Project from "@/components/Project";
+import { projects, reviews, reviewsUrl } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Réalisations et démonstrations",
-  "Découvrez des projets clients publiés et des démonstrations clairement identifiées de La Fabrique du Code.",
+  "Réalisations de sites web",
+  "Portfolio de Gérald François. Explorez les sites web créés pour une photographe à Amiens, une association à Rivery, une école et une boutique de bijoux.",
   "/realisations",
 );
 
-const clients = [
-  {
-    title: "Institution du Sacré-Cœur",
-    description:
-      "Le site d'un établissement scolaire de Breteuil : école, collège, SEGPA et internat.",
-    image:
-      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636417/site_sacre_coeur_wflhdg.jpg",
-    url: "https://www.sacrecoeur-breteuil.fr/",
-  },
-  {
-    title: "Les Photos de Cécile",
-    description:
-      "La vitrine et le portfolio d'une photographe professionnelle à Amiens.",
-    image:
-      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_1_i64sv4.jpg",
-    url: "https://lesphotosdececile.fr/",
-  },
-  {
-    title: "Maison JLA",
-    description:
-      "Une boutique en ligne de bijoux fantaisie, avec catalogue et paiement.",
-    image:
-      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_maison_jla_a0p4hr.jpg",
-    url: "https://maisonjla.fr/",
-  },
-  {
-    title: "Hypn’Odyssée Bien naître",
-    description:
-      "Le site de l’association présente ses ateliers parents-bébés et son accompagnement à l’allaitement à Rivery, près d’Amiens.",
-    image: "/hypnodyssee.webp",
-    url: "https://hypnodyssee.fr/",
-  },
-];
 const demos = [
   {
     title: "Restaurant",
     description:
-      "Une page d'accueil avec la carte, les informations pratiques et les moyens de contact.",
-    image:
-      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636417/site_4_latymw.jpg",
+      "La carte, les informations pratiques et les moyens de contact dès l’accueil.",
+    image: "/projets/restaurant.webp",
   },
   {
     title: "Pizzeria",
-    description: "Une page qui met en avant les pizzas et la commande.",
-    image:
-      "https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636417/site_3_dffpzj.png",
+    description: "Une sélection de pizzas et un accès direct à la commande.",
+    image: "/projets/pizzeria.webp",
   },
 ];
-
-function WorkCard({ item, demo = false }) {
-  return (
-    <article className="work-card">
-      <div className="work-image">
-        <Image
-          src={item.image}
-          alt={(demo ? "Maquette " : "Page d'accueil du site ") + item.title}
-          fill
-          sizes="(max-width: 560px) 100vw, 50vw"
-        />
-      </div>
-      <div className="work-body">
-        <h3>{item.title}</h3>
-        <p>{item.description}</p>
-        {item.url && (
-          <a
-            className="inline-link"
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Voir le site
-          </a>
-        )}
-      </div>
-    </article>
-  );
-}
 
 export default function RealisationsPage() {
   return (
     <>
-      <PageHero title="Réalisations">
-        Des sites en ligne que vous pouvez visiter, et deux maquettes pour vous
-        donner des idées.
+      <PageHero title="Sites réalisés">
+        De la commande d’un bijou à la recherche d’un internat, voici quatre
+        projets du studio. Chaque capture ouvre le site en ligne.
       </PageHero>
-      <section className="section-tight" id="sites-clients">
+      <section className="section-tight section-white" id="sites-clients">
         <div className="container">
-          <SectionIntro title="Sites clients">
-            Retrouvez les projets des Photos de Cécile et d’Hypn’Odyssée
-            sur la page{" "}
-            <Link className="inline-link" href="/creation-site-web/amiens">
-              création de site web à Amiens
-            </Link>
-            .
-          </SectionIntro>
+          <h2 className="sr-only">Sites clients</h2>
           <div className="work-grid">
-            {clients.map((item) => (
-              <WorkCard key={item.title} item={item} />
+            {projects.map((item, index) => (
+              <Project key={item.id} item={item} preload={index === 0} />
             ))}
           </div>
+          <p className="offer-note">
+            <Link className="text-link" href="/creation-site-web/amiens">
+              Les projets de Cécile et d’Hypn’Odyssée à Amiens et Rivery
+            </Link>
+          </p>
+        </div>
+      </section>
+      <section className="section" id="avis">
+        <div className="container">
+          <SectionIntro title="Les retours de Cécile, Julia et Hélène" />
+          <div className="info-grid">
+            {reviews.map(({ name, project, text }) => (
+              <figure className="review" key={name}>
+                <blockquote>« {text} »</blockquote>
+                <figcaption>
+                  {name} · {project}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="offer-note">
+            <a
+              className="text-link"
+              href={reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lire les avis sur Google
+            </a>
+          </p>
         </div>
       </section>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro title="Maquettes">
-            Ces pages ont été créées pour l&apos;exemple. Elles ne
-            correspondent pas à de vrais clients.
+          <SectionIntro title="Maquettes pour la restauration">
+            Deux exemples fictifs pour imaginer le{" "}
+            <Link className="text-link" href="/solutions-metiers/restaurants">
+              site de votre restaurant
+            </Link>
+            .
           </SectionIntro>
           <div className="work-grid">
-            {demos.map((item) => (
-              <WorkCard key={item.title} item={item} demo />
+            {demos.map(({ title, image, description }) => (
+              <article className="work-card" key={title}>
+                <div className="work-image demo-image">
+                  <Image
+                    src={image}
+                    alt={"Maquette du site " + title}
+                    fill
+                    sizes="(max-width: 760px) 90vw, 43vw"
+                  />
+                </div>
+                <div className="work-body">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand
-            title="Et votre site ?"
-            service="site-web"
-            source="realisations"
-          />
         </div>
       </section>
     </>

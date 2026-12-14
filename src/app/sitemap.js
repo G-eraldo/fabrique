@@ -20,11 +20,12 @@ export default function sitemap() {
     "/mentions-legales",
     "/confidentialite",
     ...Object.keys(sectors).map((slug) => "/solutions-metiers/" + slug),
-    ...Object.keys(guides).map((slug) => "/guides/" + slug),
   ];
-  return paths.map((path) => ({
-    url: SITE_URL + path,
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path.startsWith("/guides/") ? 0.55 : 0.7,
-  }));
+  return [
+    ...paths.map((path) => ({ url: SITE_URL + path })),
+    ...Object.entries(guides).map(([slug, guide]) => ({
+      url: SITE_URL + "/guides/" + slug,
+      lastModified: guide.updated || guide.published,
+    })),
+  ];
 }

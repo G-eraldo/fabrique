@@ -1,82 +1,90 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import Brand from "@/components/Brand";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const links = [
-  { label: "Sites web", href: "/creation-site-web" },
-  { label: "Automatisations", href: "/automatisations" },
-  { label: "Assistants IA", href: "/agents-ia" },
-  { label: "Réalisations", href: "/realisations" },
-  { label: "À propos", href: "/a-propos" },
+  { label: "Projets", href: "/realisations" },
+  { label: "Expertises", href: "/services" },
+  { label: "Le studio", href: "/a-propos" },
+  { label: "Guides", href: "/guides" },
 ];
 
 export default function Header() {
-  const [openAtPath, setOpenAtPath] = useState(null);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const open = openAtPath === pathname;
-  const current = (href) =>
-    pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
+  const toggle = useRef(null);
+
+  function currentPage(href) {
+    if (pathname === href) return "page";
+    if (href === "/guides" && pathname.startsWith("/guides/"))
+      return "location";
+    if (
+      href === "/services" &&
+      /^\/(creation-site-web|agents-ia|automatisations|diagnostic-ia|solutions-metiers)(\/|$)/.test(
+        pathname,
+      )
+    )
+      return "location";
+  }
+
+  function closeMenu() {
+    setOpen(false);
+  }
 
   return (
-    <header className="site-header">
-      <div className="container">
-        <div className="site-header-inner">
-          <Link href="/" className="brand">
-            La Fabrique <span>du Code</span>
-          </Link>
-          <nav className="desktop-nav" aria-label="Navigation principale">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="nav-link"
-                aria-current={current(link.href)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link className="btn btn-primary" href="/contact?source=entete">
-              Parler de mon projet
-            </Link>
-          </nav>
-          <button
-            type="button"
-            className="mobile-toggle"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => setOpenAtPath(open ? null : pathname)}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-        {open && (
-          <nav
-            id="mobile-navigation"
-            className="mobile-nav"
-            aria-label="Navigation mobile"
-          >
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={current(link.href)}
-                onClick={() => setOpenAtPath(null)}
-              >
-                {link.label}
-              </Link>
-            ))}
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          closeMenu();
+          toggle.current.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
+    >
+      <div className="container site-header-inner">
+        <Brand onClick={closeMenu} />
+        <button
+          type="button"
+          className="mobile-toggle"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+          aria-controls="navigation"
+          ref={toggle}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav
+          id="navigation"
+          data-open={open}
+          aria-label="Navigation principale"
+        >
+          {links.map(({ label, href }) => (
             <Link
-              href="/contact?source=menu-mobile"
-              onClick={() => setOpenAtPath(null)}
+              key={href}
+              href={href}
+              className="nav-link"
+              aria-current={currentPage(href)}
+              onClick={closeMenu}
             >
-              Parler de mon projet
+              {label}
             </Link>
-          </nav>
-        )}
+          ))}
+        </nav>
+        <Link
+          className="btn btn-dark header-contact"
+          href="/contact?source=entete"
+          onClick={closeMenu}
+        >
+          Contact <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );

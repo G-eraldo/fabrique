@@ -1,10 +1,11 @@
-import { ActionLink, CTABand, PageHero } from "@/components/Marketing";
+import { ActionLink, PageHero } from "@/components/Marketing";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "À propos de Gérald François",
-  "Gérald François, l'entrepreneur derrière La Fabrique du Code : création web, automatisations et assistants IA pour professionnels.",
+  "Gérald François, développeur web",
+  "Découvrez le travail de Gérald François, développeur web indépendant à Guillemont dans la Somme, de la conception du site à sa prise en main.",
   "/a-propos",
 );
 
@@ -12,50 +13,52 @@ export default function AProposPage() {
   return (
     <>
       <PageHero
-        title="Je m'appelle Gérald François"
+        title="Gérald François"
         actions={
-          <ActionLink href={contactHref("", "a-propos")}>
-            Parler de mon projet
-          </ActionLink>
+          <ActionLink href={contactHref("", "a-propos")}>M’écrire</ActionLink>
         }
       >
-        Je crée des sites web, des automatisations et des assistants IA pour
-        les indépendants, artisans, commerces et PME. La Fabrique du Code,
-        c&apos;est moi : vous parlez directement à la personne qui fait le
-        travail.
+        La Fabrique du Code, c’est mon studio à Guillemont, dans la Somme. Quand
+        vous appelez, c’est moi qui décroche. C’est aussi moi qui dessine et
+        développe votre site.
       </PageHero>
-      <section className="section-tight section-white">
+      <section id="gerald" className="section section-white">
         <div className="container split">
           <div>
-            <h2 className="h2">Comment je travaille</h2>
+            <h2 className="h2">Au premier rendez-vous</h2>
+            <Link href="/realisations" className="text-link">
+              Les projets du studio
+            </Link>
           </div>
           <div className="prose-section">
             <p>
-              Avant de parler technique, je cherche à comprendre votre métier :
-              qui sont vos clients, comment ils vous trouvent, quels outils vous
-              utilisez déjà et ce qui vous fait perdre du temps.
+              J’aime bien partir d’un exemple. Imaginons que quelqu’un veuille
+              offrir une séance photo à sa sœur. Que doit-il pouvoir faire si la
+              date de la séance reste à choisir ?
             </p>
             <p>
-              Je choisis ensuite la solution la plus simple qui répond au
-              besoin, même si elle est plus modeste que prévu. Vous recevez un
-              devis qui dit clairement ce qui est livré, ce qui est maintenu et
-              ce qui serait une évolution future.
+              C’est une question qui se pose sur le site de Cécile,{" "}
+              <Link href="/creation-site-web/amiens">photographe à Amiens</Link>
+              . On peut y choisir un bon cadeau, le personnaliser et le payer en
+              ligne. La personne qui le reçoit choisit la date plus tard.
             </p>
             <p>
-              À la livraison, je vous explique le fonctionnement et je vous
-              laisse une documentation, pour que vous ne dépendiez pas de moi
-              pour les gestes du quotidien.
+              Pour votre site aussi, je vous demande comment les choses se
+              passent aujourd’hui. À partir de là, on décide des pages et des
+              fonctions à prévoir. Je les détaille dans le devis avec le
+              calendrier, l’hébergement et le suivi.
+            </p>
+            <h2 className="h3">Une fois le site en ligne</h2>
+            <p>
+              Je vous montre les gestes que vous aurez à refaire et je vous
+              laisse une documentation. Je travaille dans la Somme et à distance
+              partout en France.
             </p>
             <p>
-              Je travaille dans la Somme et autour d&apos;Amiens, et à distance
-              avec des entreprises partout en France.
+              J’ai rassemblé les questions qui reviennent avant un devis dans
+              mes <Link href="/guides">guides pratiques</Link>.
             </p>
           </div>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand source="a-propos-bas" />
         </div>
       </section>
     </>

@@ -1,7 +1,6 @@
 import {
   ActionLink,
   CheckList,
-  CTABand,
   FAQ,
   InfoCards,
   PageHero,
@@ -9,7 +8,8 @@ import {
 } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref } from "@/lib/site";
-import Image from "next/image";
+import Project from "@/components/Project";
+import { projects } from "@/lib/projects";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
@@ -37,7 +37,7 @@ const faq = [
   ],
   [
     "Mon site sera-t-il bien placé sur Google ?",
-    "Je construis une base propre pour le référencement : structure, titres, vitesse, version mobile. Personne ne peut garantir une position dans Google.",
+    "Je travaille la structure des pages, les titres et la vitesse sur mobile. Votre visibilité dépend aussi de la concurrence et des recherches de vos clients. Je ne garantis aucune position.",
   ],
 ];
 
@@ -45,20 +45,52 @@ export default function CreationSiteWebPage() {
   return (
     <>
       <PageHero
-        title="Création de site web : clair, rapide et pensé pour le téléphone"
+        title={
+          <>
+            Création de <em>sites web</em>
+          </>
+        }
+        trail={[
+          ["Expertises", "/services"],
+          ["Création web", "/creation-site-web"],
+        ]}
         actions={
           <ActionLink href={contactHref("site-web", "page-web-hero")}>
             Demander un devis
           </ActionLink>
         }
       >
-        Site vitrine, boutique en ligne ou outil sur mesure : je m&apos;occupe
-        de la conception, du développement, de la mise en ligne et de
-        l&apos;hébergement. Vous avez un seul interlocuteur du début à la fin.
+        Une personne découvre votre travail sur son téléphone. Peut-elle
+        vérifier un tarif, demander un devis ou passer commande sans vous
+        appeler ? Je conçois votre site autour de ces gestes.
       </PageHero>
-      <section className="section-tight section-white">
+      <section className="section section-white">
+        <div className="container split">
+          <div>
+            <h2 className="h2">Du premier croquis à la mise en ligne</h2>
+            <CheckList
+              items={[
+                "Un premier échange pour définir vos objectifs et vos contenus",
+                "Le design et le développement, adaptés au téléphone",
+                "Des pages rapides avec des titres et une structure adaptés au référencement",
+                "La mise en ligne et l'hébergement",
+                "Les petites corrections après la mise en ligne, dans une limite fixée au contrat",
+                "Le support par e-mail, avec une première réponse sous deux jours ouvrés",
+              ]}
+            />
+            <ActionLink href={contactHref("site-web", "page-web-livrables")}>
+              Décrire mon projet
+            </ActionLink>
+          </div>
+          <Project
+            preload
+            item={projects.find((item) => item.id === "cecile")}
+          />
+        </div>
+      </section>
+      <section className="section-tight">
         <div className="container">
-          <SectionIntro title="Trois types de sites">
+          <SectionIntro title="Vitrine, boutique ou outil sur mesure ?">
             Le choix dépend de ce que vous vendez et de la façon dont vos
             clients vous contactent.
           </SectionIntro>
@@ -80,72 +112,19 @@ export default function CreationSiteWebPage() {
           />
         </div>
       </section>
-      <section className="section">
-        <div className="container split">
-          <div>
-            <h2 className="h2">Ce qui est compris</h2>
-            <CheckList
-              items={[
-                "Un premier échange pour définir vos objectifs et vos contenus",
-                "Le design et le développement, adaptés au téléphone",
-                "Les bases du référencement : titres, structure, vitesse",
-                "La mise en ligne et l'hébergement",
-                "Les petites corrections après la mise en ligne, dans une limite fixée au contrat",
-                "Le support par e-mail, avec une première réponse sous deux jours ouvrés",
-              ]}
-            />
-            <ActionLink href={contactHref("site-web", "page-web-livrables")}>
-              Parler de mon site
-            </ActionLink>
-          </div>
-          <div className="work-card">
-            <div className="work-image">
-              <Image
-                src="https://res.cloudinary.com/dlnbsf2ed/image/upload/v1793636416/site_1_i64sv4.jpg"
-                alt="Page d'accueil du site Les Photos de Cécile"
-                fill
-                sizes="(max-width: 800px) 100vw, 50vw"
-              />
-            </div>
-            <div className="work-body">
-              <h3>Les Photos de Cécile</h3>
-              <p>Site vitrine et portfolio d&apos;une photographe.</p>
-              <a
-                className="inline-link"
-                href="https://lesphotosdececile.fr/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Voir le site
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
       <section className="section-tight section-white">
         <div className="container">
           <SectionIntro title="Questions fréquentes" />
           <FAQ items={faq} />
           <p className="offer-note">
-            Vous êtes à Amiens ?{" "}
             <Link className="text-link" href="/creation-site-web/amiens">
               Création de site à Amiens
             </Link>{" "}
-            · Avant de demander un devis :{" "}
+            ·{" "}
             <Link className="text-link" href="/guides/preparer-projet-site-web">
-              préparer son projet de site
+              Préparer votre projet de site
             </Link>
           </p>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand
-            title="Parlons de votre site"
-            description="Même si votre projet n'est pas encore très précis : décrivez-le en quelques lignes, je reviens vers vous pour en discuter."
-            service="site-web"
-            source="page-web-bas"
-          />
         </div>
       </section>
     </>

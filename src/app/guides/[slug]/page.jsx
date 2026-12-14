@@ -1,4 +1,5 @@
-import { CTABand, PageHero } from "@/components/Marketing";
+import JsonLd, { author } from "@/components/JsonLd";
+import { PageHero } from "@/components/Marketing";
 import { guides } from "@/lib/guideContent";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -12,7 +13,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const guide = guides[slug];
   return guide
-    ? pageMetadata(guide.title, guide.description, "/guides/" + slug)
+    ? pageMetadata(
+        guide.metaTitle || guide.title,
+        guide.description,
+        "/guides/" + slug,
+        guide,
+      )
     : {};
 }
 
@@ -30,14 +36,22 @@ export default async function GuidePage({ params }) {
   if (!guide) notFound();
   return (
     <>
-      <PageHero title={guide.title}>
+      <PageHero
+        title={guide.title}
+        trail={[
+          ["Guides", "/guides"],
+          [guide.label, "/guides/" + slug],
+        ]}
+      >
         {guide.intro}
       </PageHero>
       <article className="section-tight section-white">
         <div className="container prose-section">
           <p className="muted guide-meta">
             Par <Link href="/a-propos">Gérald François</Link> · publié le{" "}
-            <time dateTime={guide.published}>{formatDate(guide.published)}</time>
+            <time dateTime={guide.published}>
+              {formatDate(guide.published)}
+            </time>
             {guide.updated && (
               <>
                 , mis à jour le{" "}
@@ -53,6 +67,18 @@ export default async function GuidePage({ params }) {
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              {section.checklist && (
+                <ul className="guide-list">
+                  {section.checklist.map((task) => (
+                    <li key={task}>
+                      <label>
+                        <input type="checkbox" />
+                        <span>{task}</span>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
           <p>
@@ -67,28 +93,20 @@ export default async function GuidePage({ params }) {
           </p>
         </div>
       </article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: guide.title,
-            description: guide.description,
-            url: SITE_URL + "/guides/" + slug,
-            datePublished: guide.published,
-            dateModified: guide.updated || guide.published,
-            inLanguage: "fr-FR",
-            author: { "@id": SITE_URL + "/a-propos#gerald" },
-            publisher: { "@id": SITE_URL + "/#entreprise" },
-          }),
+      <JsonLd
+        data={{
+          "@type": "Article",
+          headline: guide.title,
+          description: guide.description,
+          url: SITE_URL + "/guides/" + slug,
+          mainEntityOfPage: SITE_URL + "/guides/" + slug,
+          datePublished: guide.published,
+          dateModified: guide.updated || guide.published,
+          inLanguage: "fr-FR",
+          author,
+          publisher: { "@id": SITE_URL + "/#entreprise" },
         }}
       />
-      <section className="section">
-        <div className="container">
-          <CTABand source={"guide-" + slug} />
-        </div>
-      </section>
     </>
   );
 }

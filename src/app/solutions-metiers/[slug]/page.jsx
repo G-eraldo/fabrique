@@ -1,7 +1,6 @@
 /* eslint-disable react/no-unescaped-entities */
 import {
   ActionLink,
-  CTABand,
   InfoCards,
   PageHero,
   SectionIntro,
@@ -35,9 +34,13 @@ export default async function SectorPage({ params }) {
     <>
       <PageHero
         title={sector.title}
+        trail={[
+          ["Par métier", "/solutions-metiers"],
+          [sector.label, "/solutions-metiers/" + slug],
+        ]}
         actions={
           <ActionLink href={contactHref(sector.service, "metier-" + slug)}>
-            Parler de mon projet
+            Demander un devis pour mon site
           </ActionLink>
         }
       >
@@ -45,29 +48,22 @@ export default async function SectorPage({ params }) {
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            title="Les points à traiter en priorité"
-          >
+          <SectionIntro title="Ce que vos clients cherchent">
             {sector.description}
           </SectionIntro>
-          <InfoCards
-            items={sector.problems.map((item) => ({
-              text: item.text,
-              title: item.title,
-            }))}
-          />
+          <InfoCards items={sector.problems} />
         </div>
       </section>
       <section className="section">
         <div className="container split">
           <div>
             <h2 className="h2" style={{ margin: "1rem 0" }}>
-              Un site et des outils qui suivent votre travail
+              {sector.example}
             </h2>
             <p className="lead">{sector.workflow}</p>
-            <span className="badge badge-amber">
-              Démonstration illustrative
-            </span>
+            <Link className="inline-link" href="/automatisations">
+              Voir des exemples d’automatisation avec n8n
+            </Link>
           </div>
           <div className="benefit-panel">
             <h3 className="h3">Ce que je vérifie avec vous</h3>
@@ -80,15 +76,6 @@ export default async function SectorPage({ params }) {
               En savoir plus sur la création web
             </Link>
           </div>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand
-            title="Parlons de votre métier et de vos vrais besoins"
-            service={sector.service}
-            source={"metier-" + slug + "-bas"}
-          />
         </div>
       </section>
     </>

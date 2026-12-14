@@ -255,6 +255,11 @@ export default function FormContent({
   }
 
   function handleSubmit(event) {
+    if (step === 1) {
+      event.preventDefault();
+      nextStep();
+      return;
+    }
     for (const control of secondStepRef.current.querySelectorAll(
       "input, select, textarea",
     )) {
@@ -308,13 +313,18 @@ export default function FormContent({
     <div className="form-shell">
       <div className="form-card">
         <div className="form-top">
-          <h2>Parlons de votre besoin</h2>
+          <h2>{step === 1 ? "Votre demande" : "Vos coordonnées"}</h2>
           <div className="progress" aria-label={"Étape " + step + " sur 2"}>
             <i className="active" />
             <i className={step === 2 ? "active" : ""} />
           </div>
         </div>
-        <form ref={formRef} action={formAction} onSubmit={handleSubmit} noValidate>
+        <form
+          ref={formRef}
+          action={formAction}
+          onSubmit={handleSubmit}
+          noValidate
+        >
           <input
             type="hidden"
             name="submissionId"
@@ -343,7 +353,7 @@ export default function FormContent({
           </div>
           <fieldset ref={firstStepRef} hidden={step !== 1}>
             <legend className="field-label">
-              Que souhaitez-vous explorer ? *
+              De quoi avez-vous besoin ? *
             </legend>
             <div className="choice-grid">
               {choices.map(([value, label, hint]) => (
@@ -474,7 +484,14 @@ export default function FormContent({
               <button
                 type="button"
                 className="btn btn-plain"
-                onClick={() => setStep(1)}
+                onClick={() => {
+                  setStep(1);
+                  requestAnimationFrame(() =>
+                    firstStepRef.current
+                      ?.querySelector("input:checked")
+                      ?.focus(),
+                  );
+                }}
               >
                 <ArrowLeft size={17} /> Retour
               </button>
@@ -491,11 +508,10 @@ export default function FormContent({
         </form>
       </div>
       <aside className="contact-aside">
-        <h2>Un échange humain, d'abord</h2>
+        <h2>Me joindre directement</h2>
         <p>
-          Je lis votre demande et je reviens vers vous selon mes disponibilités.
-          Le support par e-mail vise une première réponse sous deux jours
-          ouvrés.
+          Vous préférez m’expliquer votre idée de vive voix ou par e-mail ?
+          Voici mes coordonnées.
         </p>
         <p>
           <Mail

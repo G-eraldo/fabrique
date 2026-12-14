@@ -1,44 +1,40 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import { Fraunces } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Fraunces({
-  subsets: ["latin"],
+const body = localFont({
+  src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-body",
+});
+
+const display = localFont({
+  src: "../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
+  weight: "400",
   variable: "--font-display",
-  display: "swap",
 });
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fdfcfa",
+  themeColor: "#faf6ea",
 };
 
 export const metadata = {
-  metadataBase: new URL("https://lafabriqueducode.fr"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "La Fabrique du Code | Sites web, automatisations et IA",
+    default: "La Fabrique du Code | Création de sites web dans la Somme",
     template: "%s | La Fabrique du Code",
-  },
-  description:
-    "Gérald François crée des sites web sur mesure pour les artisans, commerçants, indépendants et PME de la Somme. Un seul interlocuteur et un devis personnalisé.",
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: "La Fabrique du Code",
-    title: "Votre site web, fabriqué sur mesure",
-    description:
-      "Sites web sur mesure pour les artisans, commerçants, indépendants et PME de la Somme.",
-    url: "https://lafabriqueducode.fr",
   },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={display.variable}>
+    <html lang="fr" className={body.variable + " " + display.variable}>
       <body>
         <a
           href="#contenu"

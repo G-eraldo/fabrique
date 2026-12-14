@@ -5,16 +5,14 @@ import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Politique de confidentialité",
-  "Comment La Fabrique du Code utilise et protège les données transmises dans ses formulaires et son espace privé.",
+  "Comment La Fabrique du Code utilise les données de ses formulaires, qui peut les consulter et comment nous contacter pour exercer vos droits.",
   "/confidentialite",
 );
 
 export default function ConfidentialitePage() {
   return (
     <>
-      <PageHero
-        title="Politique de confidentialité"
-      >
+      <PageHero title="Politique de confidentialité">
         Ces informations expliquent comment votre demande est reçue, suivie et
         protégée.
       </PageHero>

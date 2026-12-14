@@ -1,6 +1,5 @@
 import {
   ActionLink,
-  CTABand,
   FAQ,
   InfoCards,
   PageHero,
@@ -26,7 +25,7 @@ const rows = [
     "Personnalisation",
     "Consignes et périmètre de base",
     "Consignes métier et cas d'usage définis",
-    "Orchestration et processus plus poussés selon faisabilité",
+    "Enchaînement de plusieurs tâches après étude",
   ],
   [
     "Connexions",
@@ -64,28 +63,36 @@ export default function HermesPage() {
   return (
     <>
       <PageHero
-        title="Hermes : trois niveaux d'assistant IA"
+        title={
+          <>
+            L’assistant IA <em>Hermes</em>
+          </>
+        }
+        trail={[
+          ["Assistants IA", "/agents-ia"],
+          ["Hermes", "/agents-ia/hermes"],
+        ]}
         actions={
           <ActionLink href={contactHref("agent-ia", "hermes-hero")}>
-            Parler de mon projet
+            Demander un devis Hermes
           </ActionLink>
         }
       >
-        Hermes est l&apos;assistant IA que j&apos;installe et que je configure
-        pour votre activité. Essentiel, Pro ou Premium : les niveaux se
-        distinguent par la personnalisation et le nombre d&apos;outils
-        connectés. Le contenu exact est fixé dans le devis.
+        Faut-il préparer une réponse dans votre messagerie ou retrouver aussi
+        une commande dans un autre logiciel ? Le choix de la formule dépend des
+        outils à relier et des actions que vous souhaitez valider.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            title="Comparer les niveaux"
-          >
+          <SectionIntro title="Comparer les offres Hermes">
             Chaque connexion à un outil est testée avant d&apos;être incluse
             dans votre offre.
           </SectionIntro>
           <div className="table-wrap">
             <table className="comparison">
+              <caption className="sr-only">
+                Comparaison des trois offres Hermes
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">Capacité</th>
@@ -110,14 +117,12 @@ export default function HermesPage() {
       </section>
       <section className="section">
         <div className="container">
-          <SectionIntro
-            title="Deux façons de l'installer"
-          />
+          <SectionIntro title="Deux façons de l'installer" />
           <InfoCards
             items={[
               {
                 title: "Sur vos serveurs",
-                text: "Vous gardez vos comptes et vos accès. J'installe et je configure l'assistant ; la maintenance est en option.",
+                text: "Vous gardez vos comptes et vos accès. J’installe et je configure l’assistant. La maintenance est en option.",
               },
               {
                 title: "Hébergé par moi",
@@ -133,9 +138,7 @@ export default function HermesPage() {
       </section>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro
-            title="Questions fréquentes"
-          />
+          <SectionIntro title="Questions fréquentes" />
           <FAQ
             items={[
               [
@@ -155,16 +158,6 @@ export default function HermesPage() {
                 "Non. Je vérifie la documentation, la version déployée et, lorsque c'est possible, un test réel avant de confirmer une intégration.",
               ],
             ]}
-          />
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <CTABand
-            title="Quel niveau vous correspond ?"
-            description="Décrivez ce que vous aimeriez confier à un assistant. Je vous propose le niveau adapté, sans vous survendre."
-            service="agent-ia"
-            source="hermes-bas"
           />
         </div>
       </section>

@@ -1,50 +1,54 @@
 export const sectors = {
   artisans: {
-    title: "Solutions web et automatisation pour artisans",
+    label: "Artisans",
+    title: "Création de sites web pour artisans",
     description:
-      "Un site clair pour vos interventions et des demandes mieux organisées, sans promettre des intégrations avant vérification.",
+      "Présentez vos chantiers et vos communes d’intervention. Un formulaire de devis recueille les premiers détails pendant que vous travaillez.",
     intro:
-      "Quand les appels arrivent pendant un chantier, il est difficile de répondre à tout et de garder une trace. Un site utile explique votre savoir-faire, votre zone réelle d'intervention et la façon de demander un devis.",
+      "Quand vous êtes sur un chantier, vous ne pouvez pas toujours décrocher. Votre site peut déjà répondre à deux questions. Faites-vous ce type de travaux ? Vous déplacez-vous jusqu’à chez moi ?",
     problems: [
       {
-        title: "Expliquer vos prestations",
-        text: "Décrire les types de travaux, ce qui est compris dans une intervention et les informations utiles avant une demande.",
+        title: "Montrer votre travail",
+        text: "Quelques photos avant et après, la nature des travaux et les matériaux choisis aident vos clients à se projeter.",
       },
       {
-        title: "Qualifier les demandes",
-        text: "Un formulaire peut recueillir le besoin, la commune et les éléments nécessaires, sans demander de données sensibles inutiles.",
+        title: "Situer vos chantiers",
+        text: "Les clients voient les communes où vous intervenez et les conditions de déplacement avant de demander un devis.",
       },
       {
-        title: "Suivre sans ressaisie",
-        text: "Si vos outils le permettent, un workflow n8n peut notifier et classer les demandes entrantes.",
+        title: "Préparer le rappel",
+        text: "Le formulaire recueille le type de travaux, la commune et la période souhaitée. Vous savez déjà quoi demander en rappelant.",
       },
     ],
+    example: "Un devis de peinture pendant un chantier",
     workflow:
-      "Exemple illustratif : une demande de devis arrive via le site ; les informations sont classées et une notification est préparée. La réponse au client est relue ou envoyée selon les règles autorisées. La faisabilité dépend des outils choisis.",
+      "Une cliente cherche à faire repeindre son salon à Amiens. Elle précise la surface et ses disponibilités sur le site. Si vos outils le permettent, sa demande rejoint votre tableau de suivi et vous recevez une alerte.",
     service: "site-web",
   },
   restaurants: {
-    title: "Sites et automatisations pour restaurants",
+    label: "Restaurants",
+    title: "Création de sites pour restaurants",
     description:
-      "Présentez votre carte, vos horaires et les bons moyens de réservation, puis simplifiez certains suivis si vos outils sont compatibles.",
+      "Mettez en ligne votre carte, vos horaires et vos options de réservation. Découvrez les possibilités de rappel pour les tables réservées.",
     intro:
-      "Une personne qui cherche un restaurant veut savoir rapidement ce que vous proposez, quand vous êtes ouvert et comment réserver. Le site doit rendre ces informations accessibles sur mobile.",
+      "Un client regarde votre carte depuis son téléphone à midi. Il veut savoir si vous êtes ouvert ce soir et réserver pour quatre. Je construis votre site autour de ce parcours.",
     problems: [
       {
-        title: "Une carte facile à consulter",
-        text: "Mettre en avant les menus et informations vérifiées, avec une mise à jour adaptée à votre rythme.",
+        title: "Lire la carte",
+        text: "Je présente les plats, les formules et les prix directement sur la page, avec des textes lisibles sur téléphone.",
       },
       {
-        title: "Des parcours pratiques",
-        text: "Horaires, accès, réservation ou commande : seuls les services réellement proposés sont affichés.",
+        title: "Trouver une table",
+        text: "Vos horaires, l’adresse et le bouton pour appeler ou réserver en ligne restent accessibles depuis la carte.",
       },
       {
-        title: "Des rappels cadrés",
-        text: "Selon le système de réservation, un workflow peut préparer des rappels et signaler les erreurs, avec les autorisations nécessaires.",
+        title: "Changer le menu",
+        text: "On choisit ensemble qui modifiera le plat du jour, les tarifs et les horaires pendant les vacances.",
       },
     ],
+    example: "Un rappel avant le service",
     workflow:
-      "Exemple illustratif : une réservation confirmée dans un outil compatible déclenche un rappel prévu à l'avance. Les quotas, consentements et possibilités de l'éditeur sont vérifiés avant toute mise en place.",
+      "Un client réserve une table pour samedi soir. Si votre logiciel le permet, il peut recevoir un rappel avec l’heure et le moyen de vous prévenir en cas d’empêchement. On vérifie ensemble les autorisations et le traitement des annulations.",
     service: "site-web",
   },
 };

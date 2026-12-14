@@ -1,7 +1,6 @@
 import AutomationDemo from "@/components/AutomationDemo";
 import {
   ActionLink,
-  CTABand,
   FAQ,
   InfoCards,
   PageHero,
@@ -13,92 +12,52 @@ import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Automatisation n8n pour professionnels",
-  "Automatisations n8n pour ranger vos demandes, envoyer les relances et relier vos outils. Moins de copier-coller, plus de temps pour votre métier.",
+  "Suivez une demande de devis du formulaire au tableau de suivi. Gérald François relie vos outils avec n8n et automatise vos rappels et relances.",
   "/automatisations",
 );
-
-const cases = [
-  {
-    title: "Les demandes de devis",
-    before:
-      "Une demande arrive par le formulaire ou par e-mail, puis attend dans la boîte de réception ou doit être recopiée à la main.",
-    after:
-      "Elle est enregistrée dans votre tableau de suivi et vous êtes prévenu tout de suite, avec les informations utiles.",
-  },
-  {
-    title: "Les relances",
-    before:
-      "Un devis sans réponse ou une échéance dépend de votre mémoire, ou d'un post-it.",
-    after:
-      "Un rappel part à la bonne date, préparé avec les bonnes informations. Vous décidez de ce qui est envoyé automatiquement.",
-  },
-  {
-    title: "La ressaisie entre logiciels",
-    before:
-      "Les mêmes informations clients sont tapées dans le site, l'agenda, le tableur et le logiciel de facturation.",
-    after:
-      "Elles circulent d'un outil à l'autre, quand ces outils le permettent.",
-  },
-];
 
 export default function AutomatisationsPage() {
   return (
     <>
       <PageHero
-        title="Automatisations : moins de copier-coller, plus de temps pour votre métier"
+        title={
+          <>
+            Automatisation <em>avec n8n</em>
+          </>
+        }
+        trail={[
+          ["Expertises", "/services"],
+          ["Automatisations", "/automatisations"],
+        ]}
         actions={
           <>
             <ActionLink href={contactHref("automatisation", "n8n-hero")}>
-              Parler de mon projet
+              Décrire ma tâche
             </ActionLink>
             <Link className="text-link" href="/diagnostic-ia">
-              ou faire le diagnostic gratuit
+              Demander un diagnostic gratuit
             </Link>
           </>
         }
       >
-        Je relie vos outils entre eux avec n8n pour que les tâches répétitives
-        se fassent toutes seules : demandes entrantes, relances,
-        synchronisation entre logiciels. Avant de promettre quoi que ce soit, je
-        vérifie que vos outils le permettent.
+        Une demande de devis arrive par e-mail. Elle peut rejoindre votre
+        tableau de suivi sans que vous ayez à la recopier. Je vérifie la
+        compatibilité de vos logiciels, puis je les relie avec n8n.
       </PageHero>
-      <section className="section-tight section-white">
+      <section className="section section-white">
         <div className="container">
-          <SectionIntro title="Trois exemples courants" />
-          <div className="case-grid">
-            {cases.map((item) => (
-              <article className="case-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <div>
-                  <p>
-                    <strong>Aujourd&apos;hui :</strong> {item.before}
-                  </p>
-                  <p>
-                    <strong>Après :</strong> {item.after}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <SectionIntro title="À quoi ça ressemble">
-            Cliquez sur les étapes pour suivre une demande de devis, de son
-            arrivée au brouillon de réponse.
-          </SectionIntro>
+          <h2 className="sr-only">Suivre une demande de devis</h2>
           <AutomationDemo />
         </div>
       </section>
-      <section className="section-tight section-white">
+      <section className="section-tight">
         <div className="container">
-          <SectionIntro title="Ce que vous recevez" />
+          <SectionIntro title="Avant de vous passer la main" />
           <InfoCards
             items={[
               {
                 title: "Une automatisation testée",
-                text: "Je teste les cas normaux et les erreurs prévisibles : doublons, champ vide, outil indisponible.",
+                text: "Je vérifie ce qui se passe si le client envoie deux fois sa demande ou si votre tableur est indisponible.",
               },
               {
                 title: "Une explication claire",
@@ -112,7 +71,7 @@ export default function AutomatisationsPage() {
           />
         </div>
       </section>
-      <section className="section-tight">
+      <section className="section-tight section-white">
         <div className="container">
           <SectionIntro title="Questions fréquentes" />
           <FAQ
@@ -132,23 +91,10 @@ export default function AutomatisationsPage() {
             ]}
           />
           <p className="offer-note">
-            <Link
-              className="text-link"
-              href="/guides/que-peut-automatiser-n8n"
-            >
-              Lire le guide : que peut automatiser n8n ?
+            <Link className="text-link" href="/guides/que-peut-automatiser-n8n">
+              Quelles tâches peut-on automatiser avec n8n ?
             </Link>
           </p>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand
-            title="Quelle tâche vous prend le plus de temps ?"
-            description="Décrivez-la en quelques lignes. Je vous dis si elle peut être automatisée, et comment."
-            service="automatisation"
-            source="n8n-bas"
-          />
         </div>
       </section>
     </>

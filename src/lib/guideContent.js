@@ -1,11 +1,13 @@
 export const guides = {
   "agent-ia-ou-automatisation": {
     published: "2026-11-02",
+    label: "IA ou automatisation",
+    metaTitle: "Agent IA ou automatisation ?",
     title: "Agent IA ou automatisation : que choisir ?",
     description:
-      "Comprendre la différence entre un workflow déterministe et un assistant IA pour choisir le bon outil professionnel.",
+      "Une relance, un devis ou une boîte de réception à trier ? Découvrez quand appliquer une règle simple et quand faire appel à un assistant IA.",
     intro:
-      "Les deux approches peuvent faire gagner de l'attention, mais elles ne répondent pas aux mêmes situations. La bonne question est : votre tâche suit-elle toujours les mêmes règles ?",
+      "La première question que je pose est simple. Si deux clients vous écrivent, faites-vous exactement la même chose pour chacun ?",
     sections: [
       {
         title: "Quand un workflow suffit",
@@ -24,7 +26,7 @@ export const guides = {
       {
         title: "Les deux peuvent se compléter",
         paragraphs: [
-          "Un workflow peut collecter et organiser des informations ; un assistant peut préparer un brouillon ; une personne approuve l'action finale. La frontière entre ces étapes doit être claire.",
+          "Une règle peut ranger les formulaires par commune. Un assistant peut ensuite préparer un brouillon que vous relisez avant l’envoi. La frontière entre ces étapes doit être claire.",
           "Avant de construire, je propose de décrire une tâche réelle, ses entrées, sa fréquence, ses exceptions et les personnes responsables. C'est ce cadrage qui détermine la solution, pas la nouveauté de la technologie.",
         ],
       },
@@ -34,9 +36,10 @@ export const guides = {
   },
   "que-peut-automatiser-n8n": {
     published: "2026-11-02",
+    label: "Automatisations n8n",
     title: "Que peut-on automatiser avec n8n ?",
     description:
-      "Exemples concrets de workflows n8n pour demandes entrantes, rappels et synchronisation d'outils, avec leurs limites.",
+      "Trois exemples d’automatisation avec n8n pour classer les demandes, préparer des rappels et synchroniser vos logiciels, avec les points à vérifier.",
     intro:
       "n8n permet de construire des workflows qui réagissent à un événement et transmettent des données entre services. Ce qui est possible dépend toujours des accès et des règles de chaque outil.",
     sections: [
@@ -67,10 +70,12 @@ export const guides = {
   },
   "preparer-projet-site-web": {
     published: "2026-11-02",
-    updated: "2026-12-10",
+    updated: "2026-12-14",
+    label: "Préparer son site",
+    metaTitle: "Préparer son projet de site web",
     title: "Comment préparer son projet de site web ?",
     description:
-      "Les questions utiles avant un devis de site vitrine, e-commerce ou développement web sur mesure.",
+      "Préparez votre demande de devis pour un site web. Liste à cocher, contenus à réunir et exemple d’un site de photographe à Amiens.",
     intro:
       "Un bon projet web commence par des réponses simples : pour qui est le site, que doit faire la personne qui arrive dessus et quels contenus sont déjà disponibles ?",
     sections: [
@@ -84,7 +89,7 @@ export const guides = {
       {
         title: "Rassembler les contenus",
         paragraphs: [
-          "Une liste de prestations, des informations pratiques, des photos publiables et des coordonnées exactes sont un bon début. Les textes peuvent être travaillés ensemble ; ils doivent décrire votre activité réelle.",
+          "Une liste de prestations, des informations pratiques, des photos publiables et des coordonnées exactes sont un bon début. Je peux vous aider à mettre vos réponses en forme.",
           "Pour un e-commerce, il faut aussi cadrer le catalogue, les paiements, la livraison, les retours et la gestion des stocks avant de choisir une plateforme.",
         ],
       },
@@ -93,6 +98,21 @@ export const guides = {
         paragraphs: [
           "Pour Les Photos de Cécile, photographe à Amiens, le site ne se contente pas de montrer des photos. Ses clients peuvent réserver leurs tirages directement en ligne et acheter des cartes cadeaux.",
           "Dans son avis, elle parle d'un vrai gain de temps pour elle et d'une expérience plus simple pour ses clients. C'est la question à se poser avant tout devis : qu'est-ce que le site doit vous éviter de faire ?",
+        ],
+      },
+      {
+        title: "Votre liste avant le premier échange",
+        paragraphs: [
+          "Cochez les éléments que vous avez sous la main. Si une réponse manque, nous pourrons la chercher ensemble.",
+        ],
+        checklist: [
+          "Le public visé et l’action principale attendue sur le site",
+          "Vos prestations, vos tarifs si vous les affichez et les zones desservies",
+          "Vos coordonnées, les horaires et les liens de réservation",
+          "Votre logo et les photos que vous pouvez publier",
+          "L’adresse du site actuel et le nom de votre hébergeur, le cas échéant",
+          "Les fonctions indispensables au lancement et celles qui peuvent attendre",
+          "Une date souhaitée, un budget indicatif et la personne qui validera les pages",
         ],
       },
       {
@@ -108,6 +128,8 @@ export const guides = {
   },
   "cadrer-assistant-ia-entreprise": {
     published: "2026-11-02",
+    updated: "2026-12-14",
+    label: "Permissions de l’assistant",
     title: "Cadrer un assistant IA en entreprise",
     description:
       "Tâches, permissions, validations humaines, coûts et maintenance : les questions à poser avant de mettre en place un assistant IA.",
@@ -129,7 +151,14 @@ export const guides = {
         ],
       },
       {
-        title: "Prévoir exploitation et coûts",
+        title: "Un exemple de validation pour les demandes de devis",
+        paragraphs: [
+          "Un artisan souhaite préparer ses réponses le soir. Son assistant peut lire les messages du dossier « Devis » et consulter la liste des communes desservies. Il peut créer un brouillon. Il ne dispose ni du droit d’envoyer un e-mail ni de celui de modifier le tarif des prestations.",
+          "Pour vérifier ces limites, prenez trois demandes fictives. La première précise la commune et les travaux, la deuxième oublie l’adresse et la troisième réclame une remise. Dans les deux derniers cas, vérifiez que le brouillon demande la précision manquante ou laisse la décision à l’artisan. Contrôlez aussi qu’aucun message n’est parti.",
+        ],
+      },
+      {
+        title: "Prévoir l’entretien et les coûts",
         paragraphs: [
           "Le mode d'hébergement, les modèles utilisés, les quotas, la supervision, les sauvegardes et la maintenance doivent être définis avant la mise en service.",
           "Je propose un projet sur devis après avoir vérifié les capacités réelles des canaux et intégrations retenus. Il n'y a pas de compatibilité annoncée sans test ou documentation actuelle.",

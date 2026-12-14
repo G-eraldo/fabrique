@@ -1,11 +1,11 @@
-import { CTABand, PageHero } from "@/components/Marketing";
+import { PageHero } from "@/components/Marketing";
 import { guides } from "@/lib/guideContent";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Guides pratiques : web, n8n et IA",
-  "Des guides concrets pour préparer un site web, comprendre n8n et cadrer un assistant IA professionnel.",
+  "Les guides de Gérald François pour préparer votre projet de site, choisir une automatisation avec n8n ou définir les tâches de votre assistant IA.",
   "/guides",
 );
 
@@ -13,12 +13,16 @@ export default function GuidesPage() {
   return (
     <>
       <PageHero
-        title="Comprendre avant de décider"
+        title={
+          <>
+            Guides <em>pratiques</em>
+          </>
+        }
       >
-        Des repères simples pour choisir un site web, une automatisation ou un
-        assistant IA à partir de votre activité réelle.
+        Les questions que vous me posez avant un devis de site web ou
+        l’installation d’un nouvel outil.
       </PageHero>
-      <section className="section-tight">
+      <section className="section-tight section-white">
         <div className="container">
           <h2 className="sr-only">Les guides</h2>
           <div className="link-grid">
@@ -30,11 +34,6 @@ export default function GuidesPage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <CTABand source="guides-index" />
         </div>
       </section>
     </>

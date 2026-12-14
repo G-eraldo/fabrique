@@ -1,6 +1,5 @@
 import {
   ActionLink,
-  CTABand,
   FAQ,
   InfoCards,
   PageHero,
@@ -20,11 +19,19 @@ export default function AgentsIAPage() {
   return (
     <>
       <PageHero
-        title="Un assistant IA qui prépare le travail. Vous gardez la décision"
+        title={
+          <>
+            Un assistant IA pour <em>vos messages</em>
+          </>
+        }
+        trail={[
+          ["Expertises", "/services"],
+          ["Assistants IA", "/agents-ia"],
+        ]}
         actions={
           <>
             <ActionLink href={contactHref("agent-ia", "agents-ia-hero")}>
-              Parler de mon projet
+              Décrire une tâche
             </ActionLink>
             <Link className="text-link" href="/agents-ia/hermes">
               Voir les offres Hermes
@@ -32,18 +39,18 @@ export default function AgentsIAPage() {
           </>
         }
       >
-        Un assistant peut lire vos messages, les trier, résumer une demande ou
-        préparer une réponse. Nous décidons ensemble de ce qu&apos;il a le droit
-        de faire, et de ce qui doit passer par vous.
+        Un client vous renvoie un fil de quinze messages et demande où en est
+        son dossier. L’assistant peut en extraire les dernières décisions et
+        préparer une réponse que vous relisez avant l’envoi.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro title="Ce qu'un assistant peut faire pour vous" />
+          <SectionIntro title="Dans votre boîte de réception" />
           <InfoCards
             items={[
               {
                 title: "Répondre aux questions courantes",
-                text: "Horaires, prestations, délais : il répond à partir des informations que vous lui donnez.",
+                text: "Pour renseigner un client sur vos horaires ou vos délais, il s’appuie sur les informations que vous lui donnez.",
               },
               {
                 title: "Préparer vos réponses",
@@ -60,7 +67,7 @@ export default function AgentsIAPage() {
       <section className="section">
         <div className="container split">
           <div>
-            <h2 className="h2">L&apos;IA propose. Vous décidez</h2>
+            <h2 className="h2">Qui valide les réponses ?</h2>
             <p className="lead">
               L&apos;assistant n&apos;a accès qu&apos;à ce dont il a besoin, et
               vous pouvez lui retirer ces accès à tout moment. Un envoi
@@ -71,8 +78,16 @@ export default function AgentsIAPage() {
               className="inline-link"
               href="/guides/agent-ia-ou-automatisation"
             >
-              Lire le guide : agent IA ou automatisation ?
+              Agent IA ou automatisation, que choisir ?
             </Link>
+            <p className="offer-note">
+              <Link
+                className="inline-link"
+                href="/guides/cadrer-assistant-ia-entreprise"
+              >
+                Définir les permissions de votre assistant IA
+              </Link>
+            </p>
           </div>
           <FAQ
             items={[
@@ -89,16 +104,6 @@ export default function AgentsIAPage() {
                 "Cela dépend de l'installation choisie : sur vos serveurs ou hébergé par moi. Les coûts sont détaillés dans le devis.",
               ],
             ]}
-          />
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand
-            title="Une tâche que l'IA pourrait vous enlever ?"
-            description="Décrivez-la en quelques lignes. Je vous dis honnêtement si un assistant est utile, ou si une solution plus simple suffit."
-            service="agent-ia"
-            source="agents-ia-bas"
           />
         </div>
       </section>

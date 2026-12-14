@@ -1,52 +1,47 @@
-import {
-  CTABand,
-  InfoCards,
-  PageHero,
-  SectionIntro,
-} from "@/components/Marketing";
+import { PageHero } from "@/components/Marketing";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
-  "Comparer les offres web, automatisation et IA",
-  "Site web, automatisation n8n ou assistant IA Hermes : comparez les offres selon vos besoins et choisissez par quoi commencer.",
+  "Sites web, automatisation et IA",
+  "Découvrez les expertises de Gérald François dans la Somme. Création de sites vitrines et e-commerce, automatisation avec n8n et assistants IA Hermes.",
   "/services",
 );
 
 const options = [
   {
-    title: "Mieux présenter votre activité ou vendre en ligne",
+    title: "Création de sites web",
     description:
-      "Commencez par un site web si vos clients peinent à trouver vos prestations, à demander un devis ou à commander. Le choix entre un site vitrine et une boutique dépend de ce qu'ils doivent pouvoir faire en ligne.",
+      "Pour Cécile, photographe à Amiens, le portfolio ne représentait qu’une partie du projet. Ses clients voulaient aussi commander des tirages ou offrir une séance. Ils peuvent aujourd’hui le faire depuis son site.",
     href: "/creation-site-web",
-    label: "Voir l'offre de création web",
+    label: "Sites vitrines et boutiques en ligne",
   },
   {
-    title: "Gagner du temps sur une tâche répétitive",
+    title: "Automatisation avec n8n",
     description:
-      "Choisissez une automatisation si les étapes sont prévisibles. Par exemple, lorsqu'un devis est accepté, le workflow peut mettre à jour le suivi et prévenir l'équipe. Je vérifie d'abord que vos logiciels peuvent échanger ces informations.",
+      "Vous recopiez les demandes de devis dans un tableur avant de rappeler vos clients ? Je peux relier le formulaire à votre tableau et prévoir une alerte pour chaque nouvelle demande.",
     href: "/automatisations",
-    label: "Voir l'offre d'automatisation n8n",
+    label: "Suivre une demande de devis en trois étapes",
   },
   {
-    title: "Traiter des messages qui varient d'un client à l'autre",
+    title: "Assistants IA",
     description:
-      "Un assistant IA peut préparer une réponse lorsque chaque demande appelle des précisions différentes. Avec Hermes, nous fixons les informations auxquelles il accède et les actions que vous validez.",
-    href: "/agents-ia/hermes",
-    label: "Découvrir l'assistant IA Hermes",
+      "Certains messages demandent un peu de lecture avant de répondre. Un assistant peut résumer les échanges précédents et préparer un brouillon à partir de vos consignes. Vous gardez la main sur l’envoi.",
+    href: "/agents-ia",
+    label: "Choisir les tâches à confier à un assistant",
   },
 ];
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHero title="Site web, automatisation ou assistant IA ?">
-        Comparez les trois options selon votre objectif et les tâches qui
-        prennent du temps à votre équipe.
+      <PageHero title="Les expertises du studio">
+        Je crée votre site et je peux aussi le relier aux outils que vous
+        utilisez pour gérer les commandes, les rendez-vous ou les devis.
       </PageHero>
       <section className="section-tight section-white">
         <div className="container">
-          <SectionIntro title="Quel besoin traiter en premier ?" />
+          <h2 className="sr-only">Les prestations de La Fabrique du Code</h2>
           <div className="case-grid">
             {options.map(({ title, description, href, label }) => (
               <article className="case-card" key={href}>
@@ -63,48 +58,27 @@ export default function ServicesPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container">
-          <SectionIntro title="Comment se passe un projet">
-            Vous savez ce qui sera livré avant que je commence.
-          </SectionIntro>
-          <InfoCards
-            items={[
-              {
-                title: "On en parle",
-                text: "Votre activité, vos clients, vos outils actuels. Je vous propose ensuite une solution et un devis.",
-              },
-              {
-                title: "Je construis et je teste",
-                text: "Vous suivez l'avancement et validez les étapes importantes avant la mise en ligne.",
-              },
-              {
-                title: "Je vous transmets",
-                text: "Mise en ligne, prise en main et documentation. Le support et la maintenance sont écrits dans le contrat.",
-              },
-            ]}
-          />
-        </div>
-      </section>
-      <section className="section section-white">
-        <div className="container prose-section">
-          <h2 className="h2">Si vous avez plusieurs besoins</h2>
-          <p>
-            Un site peut recueillir les demandes de devis, puis une
-            automatisation peut les enregistrer dans votre outil de suivi. Si
-            leur contenu varie beaucoup, un assistant peut ensuite en préparer
-            un résumé. Vous pouvez commencer par une seule étape.
-          </p>
-          <p>
-            Si vous hésitez sur la première étape, le{" "}
-            <Link href="/diagnostic-ia">diagnostic gratuit</Link> dure 20 à 30
-            minutes. Nous passons en revue vos outils et je vous envoie des
-            pistes par e-mail.
-          </p>
-        </div>
-      </section>
-      <section className="section-tight">
-        <div className="container">
-          <CTABand source="services" />
+        <div className="container split">
+          <div>
+            <h2 className="h2">Par où commencer ?</h2>
+            <Link href="/solutions-metiers" className="inline-link">
+              Exemples pour les artisans et les restaurants
+            </Link>
+          </div>
+          <div className="prose-section">
+            <p>
+              Montrez-moi la dernière demande que vous avez reçue, en masquant
+              les coordonnées du client. Qu’avez-vous dû chercher, recopier ou
+              demander avant de lui répondre ?
+            </p>
+            <p>
+              On peut examiner ensemble ces étapes en 20 à 30 minutes. Après
+              l’échange, je vous envoie deux ou trois pistes par e-mail.
+            </p>
+            <Link className="inline-link" href="/diagnostic-ia">
+              Demander un diagnostic gratuit
+            </Link>
+          </div>
         </div>
       </section>
     </>

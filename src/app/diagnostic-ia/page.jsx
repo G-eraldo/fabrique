@@ -2,7 +2,6 @@ import FormContent from "@/components/FormContent";
 import {
   ActionLink,
   FAQ,
-  InfoCards,
   PageHero,
   SectionIntro,
 } from "@/components/Marketing";
@@ -18,46 +17,34 @@ export default function DiagnosticIAPage() {
   return (
     <>
       <PageHero
-        title="Un diagnostic gratuit pour savoir ce qui peut vous faire gagner du temps"
+        title={
+          <>
+            Diagnostic IA <em>gratuit</em>
+          </>
+        }
+        trail={[
+          ["Expertises", "/services"],
+          ["Diagnostic IA", "/diagnostic-ia"],
+        ]}
         actions={
-          <ActionLink href="#demande-diagnostic">Demander le diagnostic</ActionLink>
+          <ActionLink href="#demande-diagnostic">
+            Demander le diagnostic
+          </ActionLink>
         }
       >
         20 à 30 minutes au téléphone ou en visio, sans engagement. Vous me
-        parlez de votre activité et de vos outils ; je vous envoie ensuite par
+        parlez de votre activité et de vos outils. Je vous envoie ensuite par
         e-mail deux ou trois pistes concrètes.
       </PageHero>
-      <section className="section-tight section-white">
+      <section className="section section-white" id="demande-diagnostic">
         <div className="container">
-          <SectionIntro title="Comment ça se passe" />
-          <InfoCards
-            items={[
-              {
-                title: "Vous remplissez le formulaire",
-                text: "Quelques questions sur votre métier, vos outils et les tâches qui vous prennent du temps.",
-              },
-              {
-                title: "On s'appelle",
-                text: "Je vous recontacte pour fixer un moment qui vous convient, au téléphone ou en visio.",
-              },
-              {
-                title: "Je vous écris",
-                text: "Un récapitulatif par e-mail avec des pistes concrètes. Si un projet a du sens, je vous propose un devis.",
-              },
-            ]}
-          />
-        </div>
-      </section>
-      <section className="section" id="demande-diagnostic">
-        <div className="container">
-          <SectionIntro title="Parlez-moi de votre activité" />
           <FormContent
             initialService="diagnostic-ia"
             source="page-diagnostic"
           />
         </div>
       </section>
-      <section className="section-tight section-white">
+      <section className="section-tight">
         <div className="container">
           <SectionIntro title="Questions fréquentes" />
           <FAQ

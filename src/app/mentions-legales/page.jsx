@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Mentions légales",
-  "Informations relatives à l'éditeur et à l'hébergement du site La Fabrique du Code.",
+  "Consultez les mentions légales de La Fabrique du Code, les coordonnées de l’éditeur et les informations relatives à l’hébergement du site.",
   "/mentions-legales",
 );
 
@@ -37,8 +37,8 @@ export default function MentionsLegalesPage() {
           </p>
           <h2>Hébergement</h2>
           <p>
-            Le site est hébergé par IONOS SE, Elgendorfer Str. 57, 56410 Montabaur,
-            Allemagne. Les données du formulaire sont hébergées via
+            Le site est hébergé par IONOS SE, Elgendorfer Str. 57, 56410
+            Montabaur, Allemagne. Les données du formulaire sont hébergées via
             Supabase. Les modalités exactes de traitement sont présentées dans
             la politique de confidentialité.
           </p>
