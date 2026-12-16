@@ -20,7 +20,8 @@ export default function MentionsLegalesPage() {
           <p>
             La Fabrique du Code est édité par Gérald François, entrepreneur
             individuel, domicilié au 11 rue de la gare, 80360 Guillemont,
-            France, immatriculé au R.C.S. d'Amiens sous le numéro 994 074 458.
+            France, immatriculé au R.C.S. d'Amiens sous le numéro 994 074 458
+            (SIRET : 994 074 458 00021).
           </p>
           <h2>Directeur de publication</h2>
           <p>Gérald François.</p>
