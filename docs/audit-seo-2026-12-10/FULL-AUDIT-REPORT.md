@@ -70,13 +70,13 @@ Mesures Chrome en production, sur un profil temporaire. Cache HTTP navigateur d�
 
 | Page | LCP bureau | LCP mobile | CLS observé | Captures |
 | --- | ---: | ---: | ---: | --- |
-| Accueil | 0,12 s (médiane) | 0,76 s (médiane) | 0 | [Bureau](screenshots/seo-2026-12-10/accueil-desktop.png) · [Mobile](screenshots/seo-2026-12-10/accueil-mobile.png) |
-| Création de site web | 0,12 s | 0,72 s | 0 | [Bureau](screenshots/seo-2026-12-10/creation-site-web-desktop.png) · [Mobile](screenshots/seo-2026-12-10/creation-site-web-mobile.png) |
-| Contact | 0,11 s | 0,71 s | 0 | [Bureau](screenshots/seo-2026-12-10/contact-desktop.png) · [Mobile](screenshots/seo-2026-12-10/contact-mobile.png) |
-| Réalisations | 0,14 s | 1,62 s | 0 | [Bureau](screenshots/seo-2026-12-10/realisations-desktop.png) · [Mobile](screenshots/seo-2026-12-10/realisations-mobile.png) |
+| Accueil | 0,12 s (médiane) | 0,76 s (médiane) | 0 | [Bureau](screenshots/accueil-desktop.png) · [Mobile](screenshots/accueil-mobile.png) |
+| Création de site web | 0,12 s | 0,72 s | 0 | [Bureau](screenshots/creation-site-web-desktop.png) · [Mobile](screenshots/creation-site-web-mobile.png) |
+| Contact | 0,11 s | 0,71 s | 0 | [Bureau](screenshots/contact-desktop.png) · [Mobile](screenshots/contact-mobile.png) |
+| Réalisations | 0,14 s | 1,62 s | 0 | [Bureau](screenshots/realisations-desktop.png) · [Mobile](screenshots/realisations-mobile.png) |
 
 - Aucun débordement horizontal ni image cassée parmi les éléments chargés dans ces passages. L’offre et son CTA sont visibles dans le premier écran mobile de l’accueil et de la page web. Le formulaire de contact s’affiche. L’audit de rendu n’a pas soumis de demande.
-- À 1440 px, la césure coupe « rapide » en fin de ligne dans le H1 de la page Création de site web. Une largeur de titre ou une règle de césure mieux adaptée faciliterait la lecture. [Capture bureau](screenshots/seo-2026-12-10/creation-site-web-desktop.png)
+- À 1440 px, la césure coupe « rapide » en fin de ligne dans le H1 de la page Création de site web. Une largeur de titre ou une règle de césure mieux adaptée faciliterait la lecture. [Capture bureau](screenshots/creation-site-web-desktop.png)
 - Les onze images éditoriales relevées ont un `alt` descriptif et un `srcset`. L’exemple WebP d’Hypn’Odyssée pèse 16,9 ko à 640 px. Sur l’accueil mobile, Chrome choisit un visuel de 640 px pour une zone de 332 px sur l’émulation à densité 1. Son transfert est d’environ 12 ko. On peut ajuster les `sizes` au conteneur après contrôle à plusieurs densités. La même capture apparaît dans le hero et les réalisations de l’accueil, avec des variantes distinctes chargées sur bureau. [Accueil](https://lafabriqueducode.fr/) · [Réalisations](https://lafabriqueducode.fr/realisations)
 - L’accueil mobile transfère environ 224 ko, dont 148 ko de scripts classés comme tels par Resource Timing. La page Réalisations transfère environ 282 ko et présente le LCP mobile le plus élevé de l’échantillon. Ces mesures servent de référence pour une prochaine modification du chargement des visuels ou du JavaScript.
 - **INP et Core Web Vitals de terrain non vérifiés.** L’API PageSpeed a répondu `429` et aucun relevé CrUX ou Search Console n’était disponible dans cet audit. Les LCP et CLS du tableau sont des mesures de laboratoire et l’INP reste non mesuré. [Méthode PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about)
@@ -91,7 +91,7 @@ Mesures Chrome en production, sur un profil temporaire. Cache HTTP navigateur d�
 
 Ces essais utilisent les profils standard de Lighthouse. Le TBT décrit le blocage du thread principal en laboratoire. Aucun script tiers n’a été observé pendant les quatre navigations. Le favicon représente environ 98 Kio sur les 372 Kio transférés lors de l’essai mobile d’accueil. Sur cette page, Lighthouse relève aussi l’absence de `fetchpriority=high` sur l’image LCP. Tester le gain avant de modifier sa priorité. [Méthode PageSpeed Insights](https://developer.chrome.com/docs/crux/guides/pagespeed-insights)
 
-Contrôle Playwright complémentaire à 1 440 × 900 et 375 × 812. Le menu mobile mène à Réalisations. Aucun débordement horizontal observé sur les trois pages. [Accueil ordinateur](screenshots/accueil-ordinateur.png) · [Accueil mobile](screenshots/accueil-mobile.png) · [Amiens ordinateur](screenshots/amiens-ordinateur.png) · [Amiens mobile](screenshots/amiens-mobile.png) · [Réalisations ordinateur](screenshots/realisations-ordinateur.png) · [Réalisations mobile](screenshots/realisations-mobile.png)
+Contrôle Playwright complémentaire à 1 440 × 900 et 375 × 812. Le menu mobile mène à Réalisations. Aucun débordement horizontal observé sur les trois pages. [Accueil ordinateur](screenshots/playwright/accueil-ordinateur.png) · [Accueil mobile](screenshots/playwright/accueil-mobile.png) · [Amiens ordinateur](screenshots/playwright/amiens-ordinateur.png) · [Amiens mobile](screenshots/playwright/amiens-mobile.png) · [Réalisations ordinateur](screenshots/playwright/realisations-ordinateur.png) · [Réalisations mobile](screenshots/playwright/realisations-mobile.png)
 
 ## 6. Visibilité dans les réponses IA
 
