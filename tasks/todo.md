@@ -35,3 +35,42 @@ Choix de design : palette ardoise/ambre conservée (ambre réservé aux liens), 
 Vérification : lint et build réussis (le build s'arrête une première fois sur l'alerte de sécurité Next.js 16.4.3, puis passe). Scanner anti-vibecode : 7 signes → 2 (icônes fonctionnelles du menu et du formulaire, tiret long dans l'admin). Accueil : 6 427 px → environ 2 500 px sur ordinateur. Aucun débordement horizontal à 375 px ; menu mobile, démo et première étape du formulaire testés. Image Open Graph présente sur toutes les pages. Envoi réel du formulaire non testé, pour ne pas créer de demande dans le CRM de production.
 
 Reste à faire : mettre Next.js à jour (faille signalée) ; ajouter une photo dans « À propos » et sur l'accueil quand elle sera disponible ; relire les guides et les pages métiers (contenu dans src/lib, non réécrit).
+
+## Audit SEO de la production
+
+- [x] Explorer les URL publiques et contrôler l’indexabilité, les liens, le contenu et le balisage.
+- [x] Mesurer les performances en laboratoire et contrôler le rendu sur ordinateur et mobile.
+- [x] Rédiger le rapport et le plan d’action, puis vérifier les preuves et les livrables.
+
+Vérification du 10 décembre 2026. 22 URL du sitemap contrôlées et huit captures vérifiées. Certificat `www` expiré et déploiement Vercel introuvable. Indexation effective et Core Web Vitals de terrain à confirmer avec Search Console.
+
+## Mise à jour de l’audit GEO
+
+- [x] Recouper le rapport existant avec les réponses HTTP, le HTML public et les mentions tierces.
+- [x] Mettre à jour la grille, les passages et les recommandations, puis vérifier le rapport.
+
+## Nouvel audit SEO indépendant
+
+- [x] Repartir des réponses de production et recouper l’indexabilité, les redirections et le contenu local.
+- [x] Refaire les mesures Chrome, les contrôles d’images et la vérification des signaux externes.
+- [x] Livrer un inventaire, un rapport et un plan d’action issus des nouvelles observations.
+
+Vérification du 10 décembre 2026. 21 URL canoniques, six pages mesurées sur ordinateur et mobile. Certificat et redirection `www` valides, nouvelle page Amiens et quatre guides signés vérifiés en production. [Rapport](../docs/audit-seo-2026-12-10-reprise/FULL-AUDIT-REPORT.md).
+
+## Refonte de La Fabrique du Code avec les sites clients en page d’accueil
+
+- [x] Conserver le logo et les sites clients en page d’accueil. Retirer les gravures et créer un décor léger autour des captures sur ordinateur et mobile.
+- [x] Décliner le papier crème et les traits vermillon retenus sur les pages publiques, le formulaire et le partage.
+- [x] Renforcer le référencement local, les liens entre pages et les données structurées en conservant les URL.
+- [x] Vérifier les rendus mobile et ordinateur, les interactions, le lint, la compilation et les pages du sitemap.
+
+Vérification locale du 14 décembre 2026. Lint et compilation réussis. Les 21 pages publiques ont été contrôlées à 320, 390, 1 024 et 1 440 px, ainsi que 420 liens internes, les métadonnées, les données structurées et les redirections. Navigation clavier, geste tactile simulé, FAQ, démo et formulaire testés. Pour le dernier envoi, le champ anti-spam a empêché l’écriture dans le CRM et l’envoi d’un e-mail. Aucune publication.
+
+## Visibilité dans les réponses IA sur la création de sites internet
+
+- [x] Vérifier les pages publiques, les règles d’accès et les mentions du studio sur les sites clients.
+- [x] Préciser l’offre, relier les réalisations à leurs sources et publier un guide de choix du prestataire.
+- [x] Aligner les données structurées et les liens de découverte sur le contenu visible.
+- [x] Contrôler le HTML sans JavaScript, les liens, le rendu et la compilation. Préparer le suivi des citations.
+
+Vérification locale du 14 décembre 2026. Lint et build réussis. 23 pages, 482 liens internes, 46 blocs JSON-LD et les neuf liens de llms.txt contrôlés. Dix pages testées avec Chromium à 320, 390 et 1 440 px, dont les calculs des deux devis. [Protocole de suivi](../docs/GEO-ANALYSIS.md). Aucune publication.
