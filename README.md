@@ -47,4 +47,4 @@ Aucun déploiement n'est inclus dans cette refonte locale. Avant publication : v
 
 Pour revenir en arrière, redéployer la version précédente du site et conserver les tables `fabrique_*` afin de ne pas perdre les demandes reçues. Si un retour arrière de schéma est indispensable, exporter et sauvegarder les données, puis préparer une migration inverse revue séparément ; ne pas supprimer ces tables sans inventaire et sauvegarde.
 
-Voir aussi [`docs/audit-et-seo.md`](docs/audit-et-seo.md), [`docs/recette.md`](docs/recette.md) et [`docs/hermes-n8n-architecture.md`](docs/hermes-n8n-architecture.md).
+Audits SEO, recette et architecture Hermes/n8n : hors du dépôt, dans `~/Developer/SEO/fabrique/`.
