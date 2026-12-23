@@ -55,7 +55,7 @@ Vérification du 10 décembre 2026. 22 URL du sitemap contrôlées et huit captu
 - [x] Refaire les mesures Chrome, les contrôles d’images et la vérification des signaux externes.
 - [x] Livrer un inventaire, un rapport et un plan d’action issus des nouvelles observations.
 
-Vérification du 10 décembre 2026. 21 URL canoniques, six pages mesurées sur ordinateur et mobile. Certificat et redirection `www` valides, nouvelle page Amiens et quatre guides signés vérifiés en production. [Rapport](../docs/audit-seo-2026-12-10-reprise/FULL-AUDIT-REPORT.md).
+Vérification du 10 décembre 2026. 21 URL canoniques, six pages mesurées sur ordinateur et mobile. Certificat et redirection `www` valides, nouvelle page Amiens et quatre guides signés vérifiés en production. [Rapport](../../SEO/fabrique/audit-seo-2026-12-10-reprise/FULL-AUDIT-REPORT.md).
 
 ## Refonte de La Fabrique du Code avec les sites clients en page d’accueil
 
@@ -73,4 +73,4 @@ Vérification locale du 14 décembre 2026. Lint et compilation réussis. Les 21 
 - [x] Aligner les données structurées et les liens de découverte sur le contenu visible.
 - [x] Contrôler le HTML sans JavaScript, les liens, le rendu et la compilation. Préparer le suivi des citations.
 
-Vérification locale du 14 décembre 2026. Lint et build réussis. 23 pages, 482 liens internes, 46 blocs JSON-LD et les neuf liens de llms.txt contrôlés. Dix pages testées avec Chromium à 320, 390 et 1 440 px, dont les calculs des deux devis. [Protocole de suivi](../docs/GEO-ANALYSIS.md). Aucune publication.
+Vérification locale du 14 décembre 2026. Lint et build réussis. 23 pages, 482 liens internes, 46 blocs JSON-LD et les neuf liens de llms.txt contrôlés. Dix pages testées avec Chromium à 320, 390 et 1 440 px, dont les calculs des deux devis. [Protocole de suivi](../../SEO/fabrique/GEO-ANALYSIS.md). Aucune publication.
